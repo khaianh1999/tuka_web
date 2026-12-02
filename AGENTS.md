@@ -1,6 +1,6 @@
-# tuka.vn — Hướng dẫn cho AI Agent
+# tuka.site — Hướng dẫn cho AI Agent
 
-Website tĩnh giới thiệu app **TuKA** (video kỷ niệm & thiệp chúc mừng theo dịp lễ Việt). Không build step, không backend, không framework — deploy qua **GitHub Pages** với domain `tuka.vn` (file `CNAME`). Cấu trúc theo mẫu dự án `kemstore`.
+Website tĩnh giới thiệu app **TuKA** (video kỷ niệm & thiệp chúc mừng theo dịp lễ Việt). Không build step, không backend, không framework — deploy qua **GitHub Pages** với domain `tuka.site` (khai báo Custom domain trong Settings → Pages, GitHub tự tạo `CNAME`). Cấu trúc theo mẫu dự án `kemstore`.
 
 ## Cấu trúc
 
@@ -16,7 +16,7 @@ website/
 │   ├── css/style.css        # CSS dùng chung toàn site (token màu ở :root)
 │   ├── js/main.js           # Link Store, đếm ngược Tết, menu, sự kiện GA4
 │   └── images/              # og-image, cover blog (1200×675), mau/*.webp (nền mẫu thiệp), icon
-├── sitemap.xml · robots.txt · site.webmanifest · favicon.svg · llms.txt · CNAME
+├── sitemap.xml · robots.txt · site.webmanifest · favicon.svg · llms.txt
 ```
 
 Đường dẫn tài nguyên là **tuyệt đối từ gốc** (`/assets/...`) → phải xem qua server (`python -m http.server 5510 --directory website`), không mở `file://`.
@@ -28,7 +28,7 @@ website/
 | GA4 Measurement ID | Thay `G-XXXXXXXXXX` trong mọi `*.html` (lệnh trong README) |
 | Link Google Play / App Store | `STORE_LINKS` đầu `assets/js/main.js` |
 | Ngày Tết, ngày ra mắt | `TET`, `LAUNCH` trong `assets/js/main.js` |
-| Domain | `CNAME` + mọi `https://tuka.vn` (canonical, og, schema, sitemap, robots) |
+| Domain | Custom domain trên GitHub Pages + mọi `https://tuka.site` (canonical, og, schema, sitemap, robots) |
 | Màu, font | `:root` trong `assets/css/style.css` |
 
 ## Design system
@@ -69,7 +69,7 @@ Bài mới phải chọn cụm từ khóa **chưa có** trong bảng, rồi thê
 User chỉ cần nói: *"Viết blog chủ đề: …"*.
 
 1. Tạo `blog/{slug}.html` — slug không dấu, nối `-`. **Copy nguyên** `blog/cach-lam-video-tet-tu-anh.html` làm khung, giữ class.
-2. `<head>`: GA (`content_group: 'blog'`), `title` ≤ ~65 ký tự kết thúc `| TuKA`, `description` 140–160 ký tự, canonical + og + twitter **tuyệt đối** `https://tuka.vn/...`, `article:published_time` / `modified_time`.
+2. `<head>`: GA (`content_group: 'blog'`), `title` ≤ ~65 ký tự kết thúc `| TuKA`, `description` 140–160 ký tự, canonical + og + twitter **tuyệt đối** `https://tuka.site/...`, `article:published_time` / `modified_time`.
 3. JSON-LD `@graph`: `BreadcrumbList` (Trang chủ → Cẩm nang → bài) + `BlogPosting` + `FAQPage` (**4 câu**, khớp từng chữ với `<details>` hiển thị; câu cuối về TuKA / tải app).
 4. Thân bài: đoạn mở có `<strong>` từ khóa chính · `.toc` · ≥6 `h2` có `id` · ≥1 `.tip` "Mẹo TuKA:" · `.app-box` (nút Store, `data-placement="blog_mid"`) · phần "Lỗi thường gặp" · `#faq` · "Kết luận" + CTA · `.related` 3 bài. ≥2 internal link trong nội dung.
 5. Cover `assets/images/blog/{slug}.jpg` 1200×675 (tối ưu < 150 KB).
