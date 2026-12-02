@@ -11,15 +11,17 @@
     gtag('event', 'page_not_found', { page_path: location.pathname, referrer: document.referrer });
   </script>
   <meta charset="UTF-8">
+  <!-- 404 có thể hiện ở bất kỳ độ sâu nào: đặt <base> về gốc site (kể cả khi chạy dưới /tên-repo/ trên github.io) -->
+  <script>(function(){var p=location.pathname.split('/')[1];var b=/\.github\.io$/.test(location.hostname)&&p?'/'+p+'/':'/';document.write('<base href="'+b+'">');})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Không tìm thấy trang | TuKA</title>
   <meta name="robots" content="noindex,follow">
   <meta name="theme-color" content="#120807">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261203">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261204">
 </head>
 <body class="dark">
   <main class="hero" style="min-height:100vh;display:grid;place-items:center;text-align:center">
@@ -28,8 +30,8 @@
       <h1>Trang này đi <em>ăn Tết</em> mất rồi</h1>
       <p class="lead" style="margin-inline:auto">Đường dẫn không còn hoặc đã đổi. Thử quay về trang chủ hoặc đọc cẩm nang Tết nhé.</p>
       <div class="stores" style="justify-content:center">
-        <a class="btn btn-gold" href="/">Về trang chủ</a>
-        <a class="btn btn-ghost" href="/blog/">Cẩm nang Tết</a>
+        <a class="btn btn-gold" href="./">Về trang chủ</a>
+        <a class="btn btn-ghost" href="blog/">Cẩm nang Tết</a>
       </div>
     </div>
   </main>

@@ -117,6 +117,13 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
+  // Đường dẫn về trang chủ, suy ra từ vị trí file main.js (chạy được cả dưới thư mục con)
+  function homeBase() {
+    var s = document.querySelector('script[src*="assets/js/main.js"]');
+    var b = s ? s.getAttribute('src').split('assets/js/main.js')[0] : '';
+    return b || './';
+  }
+
   // ====== Thanh tải app cố định đáy màn hình (chỉ hiện trên điện thoại qua CSS) ======
   (function () {
     var store = os === 'ios' ? 'ios' : 'android';
@@ -130,7 +137,7 @@
     a.className = 'btn btn-gold';
     a.setAttribute('data-placement', 'mobile_dock');
     if (url && launched) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Tải app'; }
-    else { a.href = onHome ? '#tai-ngay' : '/#tai-ngay'; a.textContent = launched ? 'Tải app' : 'Nhận app'; }
+    else { a.href = onHome ? '#tai-ngay' : homeBase() + '#tai-ngay';a.textContent = launched ? 'Tải app' : 'Nhận app'; }
     dock.innerHTML = '<span class="d-ic" aria-hidden="true">T</span><span class="d-tx"><b>Video Tết trong 1 phút</b><small>' +
       (launched ? 'Miễn phí trên ' + (store === 'ios' ? 'App Store' : 'Google Play') : 'Ra mắt 16/12 · miễn phí') + '</small></span>';
     dock.appendChild(a);
