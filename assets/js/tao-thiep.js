@@ -1,235 +1,254 @@
 /**
- * TuKA — Tạo thiệp chúc Tết online (trang /tao-thiep.html)
- * Vẽ thiệp 1080×1350 bằng <canvas> ngay trong trình duyệt; không gửi dữ liệu lên máy chủ.
- * Thêm mẫu: thêm một dòng vào TEMPLATES (nền 4:5 đặt ở assets/images/mau/).
+ * TuKA — Tạo thiệp chúc mừng online theo dịp lễ (trang /tao-thiep.html). Cần thiep-core.js.
+ * Thêm mẫu: thêm một dòng vào TEMPLATES (nền 4:5 ở assets/images/mau/, .webp hoặc .svg 1080×1350).
+ * Thêm dịp: thêm vào OCCASIONS và một nút trong .occ-bar của trang.
  */
 (function () {
   'use strict';
-
-  var W = 1080, H = 1350;
+  var T = window.TukaCard;
+  if (!T) return;
+  var $ = T.$, $$ = T.$$, W = T.W, H = T.H;
   var IMG = 'assets/images/';
-  var track = function (n, p) { if (window.tukaTrack) window.tukaTrack(n, p); };
 
-  // Lời chúc mặc định theo dịp. Đổi mẫu khác dịp sẽ thay các ô người dùng chưa sửa.
+  // ====== Dịp lễ: chữ mặc định + gợi ý nhanh ======
   var OCCASIONS = {
-    tet: { title: 'Chúc Mừng Năm Mới', wish: 'An khang thịnh vượng', tag: 'Xuân Đinh Mùi 2027', cdOn: true },
-    noel: { title: 'Merry Christmas', wish: 'Giáng sinh an lành', tag: 'Noel 2026', cdOn: false }
+    tet: {
+      title: 'Chúc Mừng Năm Mới', wish: 'An khang thịnh vượng', tag: 'Xuân Đinh Mùi 2027', cd: true,
+      titles: ['Chúc Mừng Năm Mới', 'Năm Mới Phát Tài', 'An Khang Thịnh Vượng', 'Vạn Sự Như Ý', 'Xuân Đinh Mùi'],
+      wishes: ['An khang thịnh vượng', 'Sức khỏe dồi dào, vạn sự như ý', 'Tiền vô như nước', 'Một năm bình an, nhà mình luôn ấm áp', 'Con chúc bố mẹ luôn mạnh khỏe, vui vẻ'],
+      tos: ['Bố Mẹ yêu quý', 'Ông Bà kính yêu', 'Thầy Cô', 'Gia đình mình']
+    },
+    noel: {
+      title: 'Merry Christmas', wish: 'Giáng sinh an lành', tag: 'Noel 2026',
+      titles: ['Merry Christmas', 'Giáng Sinh An Lành', 'Mừng Chúa Giáng Sinh', 'Happy Holidays'],
+      wishes: ['Giáng sinh an lành', 'Chúc bạn một mùa Noel ấm áp bên người thương', 'Bình an và hạnh phúc ngập tràn', 'Mong mọi điều tốt đẹp nhất đến với bạn'],
+      tos: ['Bạn thân', 'Người thương', 'Gia đình mình', 'Đồng nghiệp']
+    },
+    valentine: {
+      title: 'Happy Valentine', wish: 'Cảm ơn vì đã luôn ở bên cạnh', tag: 'Valentine 14.02',
+      titles: ['Happy Valentine', 'Yêu Thương Trọn Vẹn', 'Mãi Bên Nhau', 'I Love You'],
+      wishes: ['Cảm ơn vì đã luôn ở bên cạnh', 'Bên nhau thêm thật nhiều mùa yêu nữa nhé', 'Mỗi ngày bên nhau đều là Valentine', 'Thương nhiều, thương mãi'],
+      tos: ['Người thương', 'Em yêu', 'Anh yêu', 'Vợ yêu', 'Chồng yêu']
+    },
+    p83: {
+      title: 'Mừng Ngày 8/3', wish: 'Luôn xinh đẹp, hạnh phúc và tràn đầy năng lượng', tag: 'Quốc tế Phụ nữ 8.3',
+      titles: ['Mừng Ngày 8/3', 'Happy Women’s Day', 'Gửi Mẹ Yêu', 'Chúc Mừng Phái Đẹp'],
+      wishes: ['Luôn xinh đẹp, hạnh phúc và tràn đầy năng lượng', 'Cảm ơn mẹ vì tất cả yêu thương', 'Chúc chị em luôn rạng rỡ như những đóa hoa', 'Một ngày thật nhiều hoa và niềm vui'],
+      tos: ['Mẹ yêu', 'Vợ yêu', 'Chị em đồng nghiệp', 'Cô giáo kính yêu']
+    },
+    p2010: {
+      title: 'Mừng Ngày 20/10', wish: 'Chúc luôn xinh đẹp, hạnh phúc và thành công', tag: 'Phụ nữ Việt Nam 20.10',
+      titles: ['Mừng Ngày 20/10', 'Gửi Người Phụ Nữ Tuyệt Vời', 'Gửi Mẹ Yêu', 'Chúc Mừng Phái Đẹp'],
+      wishes: ['Chúc luôn xinh đẹp, hạnh phúc và thành công', 'Cảm ơn mẹ đã luôn là chỗ dựa của cả nhà', 'Mãi tươi trẻ, mãi rạng ngời', 'Một ngày ngập tràn hoa và yêu thương'],
+      tos: ['Mẹ yêu', 'Vợ yêu', 'Bà nội kính yêu', 'Chị em đồng nghiệp']
+    },
+    p2011: {
+      title: 'Tri Ân Thầy Cô', wish: 'Chúc thầy cô luôn mạnh khỏe, hạnh phúc và tràn đầy nhiệt huyết', tag: 'Ngày Nhà giáo Việt Nam 20.11',
+      titles: ['Tri Ân Thầy Cô', 'Mừng Ngày 20/11', 'Kính Chúc Thầy Cô', 'Cảm Ơn Thầy Cô'],
+      wishes: ['Chúc thầy cô luôn mạnh khỏe, hạnh phúc và tràn đầy nhiệt huyết', 'Cảm ơn thầy cô đã dìu dắt chúng em', 'Kính chúc thầy cô vạn sự như ý', 'Mãi nhớ những bài giảng ân cần của thầy cô'],
+      tos: ['Thầy kính yêu', 'Cô kính yêu', 'Thầy Cô chủ nhiệm', 'Cô giáo mầm non']
+    },
+    sinhnhat: {
+      title: 'Happy Birthday', wish: 'Tuổi mới thật nhiều niềm vui và sức khỏe', tag: 'Sinh nhật vui vẻ',
+      titles: ['Happy Birthday', 'Chúc Mừng Sinh Nhật', 'Tuổi Mới Rực Rỡ', 'Sinh Nhật Vui Vẻ'],
+      wishes: ['Tuổi mới thật nhiều niềm vui và sức khỏe', 'Chúc mọi điều ước đều thành sự thật', 'Luôn cười thật tươi và thật hạnh phúc nhé', 'Một tuổi mới bình an, thành công'],
+      tos: ['Bạn thân', 'Mẹ yêu', 'Bố yêu', 'Con yêu', 'Người thương']
+    },
+    totnghiep: {
+      title: 'Chúc Mừng Tốt Nghiệp', wish: 'Hành trang mới, ước mơ mới, thành công mới', tag: 'Lễ tốt nghiệp',
+      titles: ['Chúc Mừng Tốt Nghiệp', 'Congratulations', 'Tân Cử Nhân', 'Hành Trình Mới'],
+      wishes: ['Hành trang mới, ước mơ mới, thành công mới', 'Tự hào về bạn hôm nay và mãi sau', 'Chúc bạn vững bước trên con đường đã chọn', 'Những năm tháng tuyệt vời sẽ mãi trong tim'],
+      tos: ['Bạn thân', 'Con yêu', 'Em gái', 'Anh trai']
+    },
+    trungthu: {
+      title: 'Trung Thu Vui Vẻ', wish: 'Trăng tròn, nhà đủ đầy, cả nhà sum vầy', tag: 'Rằm tháng Tám',
+      titles: ['Trung Thu Vui Vẻ', 'Trung Thu Đoàn Viên', 'Rằm Tháng Tám', 'Vui Tết Trung Thu'],
+      wishes: ['Trăng tròn, nhà đủ đầy, cả nhà sum vầy', 'Chúc bé một mùa trăng thật nhiều niềm vui', 'Trung thu ấm áp bên gia đình', 'Trăng sáng, lòng vui, vạn sự như ý'],
+      tos: ['Gia đình mình', 'Bé yêu', 'Ông Bà kính yêu', 'Bạn thân']
+    },
+    khaigiang: {
+      title: 'Chào Năm Học Mới', wish: 'Chăm ngoan, học giỏi, thật nhiều niềm vui', tag: 'Năm học mới',
+      titles: ['Chào Năm Học Mới', 'Ngày Khai Trường', 'Back To School', 'Năm Học Mới Vui Vẻ'],
+      wishes: ['Chăm ngoan, học giỏi, thật nhiều niềm vui', 'Chúc con một năm học thật nhiều điều mới', 'Bạn bè mới, ước mơ mới', 'Chúc thầy cô một năm học thành công'],
+      tos: ['Con yêu', 'Bé yêu', 'Thầy Cô', 'Cả lớp']
+    }
   };
 
+  // Bảng màu chữ: dark (nền tối, mặc định) và các bảng cho nền sáng
+  var PAL = {
+    dark: { title: '#fff3d6', wish: '#f2c45a', small: 'rgba(255,243,214,.92)', pill: 'rgba(25,6,6,.55)', pillText: '#fff3d6', wm: 'rgba(255,248,231,.55)', shadow: true },
+    red: { title: '#8e0e22', wish: '#b0122f', small: '#6d1020', pill: 'rgba(142,14,34,.9)', pillText: '#fff3d6', wm: 'rgba(110,16,32,.55)' },
+    pink: { title: '#a3123d', wish: '#d23c63', small: '#7e2b42', pill: '#c2185b', pillText: '#fff', wm: 'rgba(140,30,60,.5)' },
+    violet: { title: '#5a3ea6', wish: '#d6457a', small: '#4a4170', pill: '#7c5cd6', pillText: '#fff', wm: 'rgba(80,60,140,.5)' },
+    brown: { title: '#6b3f1f', wish: '#a2471f', small: '#5a4632', pill: '#8a5a2b', pillText: '#fff8ec', wm: 'rgba(100,70,40,.5)' },
+    gold: { title: '#7a5a1e', wish: '#a23a2a', small: '#5e4a2a', pill: '#8b6a26', pillText: '#fff8ec', wm: 'rgba(110,80,30,.5)' },
+    green: { title: '#fff3d6', wish: '#f6d77a', small: 'rgba(255,243,214,.9)', pill: 'rgba(10,30,20,.55)', pillText: '#fff3d6', wm: 'rgba(255,248,231,.55)', shadow: true }
+  };
+
+  // occ: các dịp dùng mẫu này ('*' = mọi dịp). glow: phủ quầng sáng giữa (nền sáng có họa tiết chạy qua giữa)
   var TEMPLATES = [
-    { id: 'do-son', name: 'Đỏ son', occ: 'tet' },
-    { id: 'tet-mai-vang', name: 'Mai vàng', occ: 'tet' },
-    { id: 'dao-hong', name: 'Đào hồng', occ: 'tet', light: true },
-    { id: 'tet-li-xi', name: 'Lì xì đỏ', occ: 'tet' },
-    { id: 'phao-hoa', name: 'Pháo hoa', occ: 'tet' },
-    { id: 'gs-cay-thong', name: 'Cây thông Noel', occ: 'noel' },
-    { id: 'den-long', name: 'Đèn lồng đêm', vip: true, thumb: 'thiep/den-long.webp' },
-    { id: 'tet-giay-do', name: 'Giấy đỏ thư pháp', vip: true, thumb: 'thiep/tet-giay-do.webp' }
+    { id: 'do-son', name: 'Đỏ son', occ: ['tet'] },
+    { id: 'sv-do-hoa-van', name: 'Mây vàng', occ: ['tet'], svg: true },
+    { id: 'tet-mai-vang', name: 'Mai vàng', occ: ['tet'] },
+    { id: 'sv-mai-dao', name: 'Mai đào', occ: ['tet'], svg: true, pal: 'red' },
+    { id: 'dao-hong', name: 'Đào hồng', occ: ['tet'], pal: 'red', glow: true },
+    { id: 'tet-li-xi', name: 'Lì xì đỏ', occ: ['tet'] },
+    { id: 'phao-hoa', name: 'Pháo hoa', occ: ['tet'] },
+    { id: 'den-long', name: 'Đèn lồng đêm', occ: ['tet'], vip: true, thumb: 'thiep/den-long.webp' },
+    { id: 'tet-giay-do', name: 'Giấy đỏ thư pháp', occ: ['tet'], vip: true, thumb: 'thiep/tet-giay-do.webp' },
+
+    { id: 'sv-noel-do', name: 'Noel đỏ', occ: ['noel'], svg: true },
+    { id: 'gs-cay-thong', name: 'Cây thông', occ: ['noel'] },
+    { id: 'gs-tuyet', name: 'Bông tuyết', occ: ['noel'] },
+
+    { id: 'sv-trai-tim', name: 'Trái tim', occ: ['valentine'], svg: true, pal: 'pink' },
+    { id: 'val-hoa-hong', name: 'Hoa hồng', occ: ['valentine'] },
+    { id: 'val-trai-tim', name: 'Tim đỏ', occ: ['valentine'] },
+
+    { id: 'sv-tulip', name: 'Tulip pastel', occ: ['p83', 'p2010'], svg: true, pal: 'pink' },
+    { id: 'p83-tulip', name: 'Tulip', occ: ['p83'] },
+    { id: 'p83-no-hong', name: 'Nơ hồng', occ: ['p83'] },
+    { id: 'p2010-hoa-hong', name: 'Hồng đỏ', occ: ['p2010'] },
+    { id: 'p2010-lavender', name: 'Oải hương', occ: ['p2010'] },
+    { id: 'sv-hong-kem', name: 'Hồng kem', occ: ['p83', 'p2010', 'valentine', 'sinhnhat'], svg: true, pal: 'pink' },
+
+    { id: 'sv-sach-hoa', name: 'Sách và hoa', occ: ['p2011', 'khaigiang'], svg: true, pal: 'brown' },
+    { id: 'ng-hoa-cuc', name: 'Hoa cúc', occ: ['p2011'], pal: 'green' },
+    { id: 'ng-bang-den', name: 'Bảng đen', occ: ['p2011'], pal: 'green' },
+
+    { id: 'sv-bong-bay', name: 'Bóng bay', occ: ['sinhnhat', 'khaigiang'], svg: true, pal: 'violet' },
+    { id: 'sn-banh-kem', name: 'Bánh kem', occ: ['sinhnhat'] },
+    { id: 'sn-confetti', name: 'Confetti', occ: ['sinhnhat'] },
+
+    { id: 'sv-nguyet-que', name: 'Nguyệt quế', occ: ['totnghiep'], svg: true, pal: 'gold' },
+    { id: 'tn-mu-tot-nghiep', name: 'Mũ cử nhân', occ: ['totnghiep'] },
+    { id: 'tn-phuong-do', name: 'Phượng đỏ', occ: ['totnghiep'] },
+
+    { id: 'sv-trang-thu', name: 'Trăng thu', occ: ['trungthu'], svg: true },
+    { id: 'tt-trang-ram', name: 'Trăng rằm', occ: ['trungthu'] },
+    { id: 'tt-den-ong-sao', name: 'Đèn ông sao', occ: ['trungthu'] },
+
+    { id: 'kg-bong-bay', name: 'Bóng bay xanh', occ: ['khaigiang'] },
+    { id: 'kg-but-chi', name: 'Bút chì', occ: ['khaigiang'] },
+
+    { id: 'sv-sao-dem', name: 'Sao đêm', occ: ['noel', 'sinhnhat', 'totnghiep', 'tet'], svg: true },
+    { id: 'sv-kem-vang', name: 'Kem viền vàng', occ: ['*'], svg: true, pal: 'red' }
   ];
 
-  var FONT_WEIGHT = { 'Dancing Script': 700, 'Charm': 700, 'Pattaya': 400 };
-
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-
-  var canvas = $('#card');
-  var form = $('#maker-form');
+  var canvas = $('#card'), form = $('#maker-form');
   if (!canvas || !form || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
-
   var f = {
     title: $('#f-title'), wish: $('#f-wish'), cdOn: $('#f-cd-on'), cdL: $('#f-cd-l'), cdR: $('#f-cd-r'),
     to: $('#f-to'), from: $('#f-from'), tag: $('#f-tag')
   };
-
-  var state = { tpl: 'do-son', font: 'Dancing Script' };
-  var bgCache = {};
-
-  // ====== Lưu nháp trong trình duyệt (tiện khi rời trang sang Zalo rồi quay lại) ======
-  var KEY = 'tuka_card_v1';
-  function saveDraft() {
-    try {
-      var d = { tpl: state.tpl, font: state.font };
-      Object.keys(f).forEach(function (k) { d[k] = f[k].type === 'checkbox' ? f[k].checked : f[k].value; });
-      localStorage.setItem(KEY, JSON.stringify(d));
-    } catch (e) { /* bỏ qua */ }
-  }
-  function loadDraft() {
-    try {
-      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (!d) return;
-      Object.keys(f).forEach(function (k) {
-        if (!(k in d)) return;
-        if (f[k].type === 'checkbox') f[k].checked = !!d[k]; else f[k].value = d[k];
-      });
-      if (FONT_WEIGHT[d.font]) state.font = d.font;
-      if (findTpl(d.tpl) && !findTpl(d.tpl).vip) state.tpl = d.tpl;
-    } catch (e) { /* bỏ qua */ }
-  }
+  var state = { occ: 'tet', tpl: 'do-son', font: 'Dancing Script' };
 
   function findTpl(id) { for (var i = 0; i < TEMPLATES.length; i++) if (TEMPLATES[i].id === id) return TEMPLATES[i]; return null; }
+  function tplsFor(occ) { return TEMPLATES.filter(function (t) { return t.occ.indexOf(occ) > -1 || t.occ[0] === '*'; }); }
+  function bgSrc(t) { return IMG + 'mau/' + t.id + (t.svg ? '.svg' : '.webp'); }
+  function pal(t) { return PAL[t.pal || 'dark']; }
 
-  // ====== Dựng lưới chọn mẫu ======
+  // ====== Lưới mẫu ======
   var grid = $('#tpl-grid');
-  TEMPLATES.forEach(function (t) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'tpl' + (t.vip ? ' is-vip' : '');
-    b.setAttribute('data-tpl', t.id);
-    b.setAttribute('aria-label', (t.vip ? 'Mẫu VIP trong app: ' : 'Mẫu ') + t.name);
-    b.innerHTML = '<img src="' + IMG + (t.thumb || 'mau/' + t.id + '.webp') + '" alt="" width="120" height="150"' + (t.vip ? ' loading="lazy"' : '') + ' decoding="async">' +
-      '<span>' + t.name + '</span>' + (t.vip ? '<i class="tag vip">VIP</i>' : '');
-    b.addEventListener('click', function () {
-      if (t.vip) { track('card_vip_click', { template: t.id }); openSheet('vip', t); return; }
-      selectTpl(t.id, true);
+  function buildGrid() {
+    grid.innerHTML = '';
+    tplsFor(state.occ).forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tpl' + (t.vip ? ' is-vip' : '');
+      b.setAttribute('data-tpl', t.id);
+      b.setAttribute('aria-pressed', t.id === state.tpl ? 'true' : 'false');
+      b.setAttribute('aria-label', (t.vip ? 'Mẫu VIP trong app: ' : 'Mẫu ') + t.name);
+      b.innerHTML = '<img src="' + (t.thumb ? IMG + t.thumb : bgSrc(t)) + '" alt="" width="120" height="150"' + (t.vip ? ' loading="lazy"' : '') + ' decoding="async">' +
+        '<span>' + t.name + '</span>' + (t.vip ? '<i class="tag vip">VIP</i>' : '');
+      grid.appendChild(b);
     });
-    grid.appendChild(b);
+  }
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.tpl');
+    if (!b) return;
+    var t = findTpl(b.getAttribute('data-tpl'));
+    if (t.vip) {
+      T.track('card_vip_click', { template: t.id });
+      sheet.open({ mode: 'vip', kicker: 'Mẫu VIP', title: 'Mẫu “' + t.name + '” có trong app', hint: 'Mẫu này và nhiều mẫu thiệp cao cấp khác có trong app TuKA, miễn phí tải về.', img: IMG + t.thumb, later: 'Chọn mẫu miễn phí', template: t.id, kind: 'greeting' });
+      return;
+    }
+    selectTpl(t.id, true);
   });
 
   function selectTpl(id, byUser) {
-    var prev = findTpl(state.tpl), next = findTpl(id);
-    if (!next || next.vip) return;
-    if (byUser && prev && prev.occ !== next.occ) {
-      var a = OCCASIONS[prev.occ], z = OCCASIONS[next.occ];
-      ['title', 'wish', 'tag'].forEach(function (k) {
-        if (!f[k].value.trim() || f[k].value === a[k]) f[k].value = z[k];
-      });
-      if (f.cdOn.checked === a.cdOn) f.cdOn.checked = z.cdOn;
-      syncCd();
-    }
+    var t = findTpl(id);
+    if (!t || t.vip) return;
     state.tpl = id;
     $$('.tpl', grid).forEach(function (el) { el.setAttribute('aria-pressed', el.getAttribute('data-tpl') === id ? 'true' : 'false'); });
-    if (byUser) track('card_template', { template: id });
-    render();
+    if (byUser) T.track('card_template', { template: id, occasion: state.occ });
+    onChange();
   }
 
-  // ====== Tabs ======
-  var tabs = $$('.m-tabs [role="tab"]');
-  function showTab(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      $('#' + t.getAttribute('aria-controls')).hidden = !on;
-    });
-    if (focus) tab.focus();
-    // Mobile: nếu đã cuộn quá đầu bảng chỉnh, đưa nội dung tab mới lên ngay dưới thanh tab
-    var bar = tab.parentNode, top = parseFloat(getComputedStyle(bar).top);
-    if (getComputedStyle(bar).position === 'sticky' && form.getBoundingClientRect().top < top) {
-      window.scrollTo({ top: window.scrollY + form.getBoundingClientRect().top + parseFloat(getComputedStyle(form).paddingTop) - top });
+  // ====== Dịp lễ ======
+  var occBar = $('.occ-bar');
+  function selectOcc(key, byUser) {
+    var prev = OCCASIONS[state.occ], next = OCCASIONS[key];
+    if (!next) return;
+    if (byUser && key !== state.occ) {
+      ['title', 'wish', 'tag'].forEach(function (k) { if (!f[k].value.trim() || f[k].value === prev[k]) f[k].value = next[k]; });
+      if (prev.tos.indexOf(f.to.value) > -1) f.to.value = '';
     }
+    state.occ = key;
+    $$('button[data-occ]', occBar).forEach(function (b) { b.setAttribute('aria-checked', b.getAttribute('data-occ') === key ? 'true' : 'false'); });
+    var on = $('button[aria-checked="true"]', occBar);
+    if (on) occBar.scrollLeft = on.offsetLeft - (occBar.clientWidth - on.offsetWidth) / 2 - occBar.offsetLeft;
+    T.fillChips($('.chips[data-for="f-title"]'), next.titles);
+    T.fillChips($('.chips[data-for="f-wish"]'), next.wishes);
+    T.fillChips($('.chips[data-for="f-to"]'), next.tos);
+    // Câu đối chỉ có ở thiệp Tết
+    $('#t-cd').hidden = !next.cd;
+    if (!next.cd && $('#t-cd').getAttribute('aria-selected') === 'true') tabs.show($('#t-loi'));
+    var list = tplsFor(key);
+    if (!list.some(function (t) { return t.id === state.tpl && !t.vip; })) state.tpl = list[0].id;
+    buildGrid();
+    if (byUser) { T.track('card_occasion', { occasion: key }); selectTpl(state.tpl, false); }
   }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { showTab(t); });
-    t.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { e.preventDefault(); showTab(tabs[(i + d + tabs.length) % tabs.length], true); }
-    });
+  occBar.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-occ]');
+    if (b) selectOcc(b.getAttribute('data-occ'), true);
   });
 
-  // ====== Gợi ý nhanh (chip) ======
-  $$('.chips').forEach(function (box) {
-    var input = $('#' + box.getAttribute('data-for'));
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest('button');
-      if (!b) return;
-      input.value = b.textContent.trim();
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-    });
-  });
-  function syncChips() {
-    $$('.chips').forEach(function (box) {
-      var v = $('#' + box.getAttribute('data-for')).value.trim();
-      $$('button', box).forEach(function (b) { b.setAttribute('aria-pressed', b.textContent.trim() === v ? 'true' : 'false'); });
-    });
-    $$('#cd-list button').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-l') === f.cdL.value && b.getAttribute('data-r') === f.cdR.value ? 'true' : 'false');
-    });
-  }
-
+  // ====== Ô nhập ======
+  var tabs = T.setupTabs(form);
+  T.setupChips(form);
   $('#cd-list').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
     f.cdL.value = b.getAttribute('data-l');
     f.cdR.value = b.getAttribute('data-r');
     f.cdOn.checked = true;
-    syncCd();
     onChange();
   });
-  function syncCd() { form.classList.toggle('cd-off', !f.cdOn.checked); }
-
-  $$('input[name="font"]').forEach(function (r) {
+  $$('input[name="font"]', form).forEach(function (r) {
     r.addEventListener('change', function () { if (r.checked) { state.font = r.value; onChange(); } });
   });
+  form.addEventListener('input', onChange);
+  form.addEventListener('change', function (e) { if (e.target === f.cdOn) onChange(); });
 
-  form.addEventListener('input', function (e) {
-    if (e.target === f.cdOn) syncCd();
-    onChange();
-  });
-  form.addEventListener('change', function (e) { if (e.target === f.cdOn) { syncCd(); onChange(); } });
-
-  var saveT;
+  var store = T.draft('tuka_card_v2'), saveT;
   function onChange() {
-    syncChips();
+    form.classList.toggle('cd-off', !f.cdOn.checked);
+    T.syncChips(form);
+    $$('#cd-list button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-l') === f.cdL.value && b.getAttribute('data-r') === f.cdR.value ? 'true' : 'false');
+    });
     render();
     clearTimeout(saveT);
-    saveT = setTimeout(saveDraft, 400);
+    saveT = setTimeout(function () {
+      var d = { occ: state.occ, tpl: state.tpl, font: state.font };
+      Object.keys(f).forEach(function (k) { d[k] = f[k].type === 'checkbox' ? f[k].checked : f[k].value; });
+      store.save(d);
+    }, 400);
   }
 
   // ====== Vẽ ======
-  function loadBg(id) {
-    if (bgCache[id]) return bgCache[id];
-    bgCache[id] = new Promise(function (res) {
-      var im = new Image();
-      im.decoding = 'async';
-      im.onload = function () { res(im); };
-      im.onerror = function () { res(null); };
-      im.src = IMG + 'mau/' + id + '.webp';
-    });
-    return bgCache[id];
-  }
-
-  function fontSpec(fam, size) { return (FONT_WEIGHT[fam] || 600) + ' ' + size + 'px "' + fam + '"'; }
-
-  // Đợi font có đủ glyph cho đoạn chữ (Google Fonts tách theo bảng mã tiếng Việt)
-  function ensureFonts(list) {
-    if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    return Promise.all(list.map(function (x) {
-      return document.fonts.check(x[0], x[1]) ? null : document.fonts.load(x[0], x[1]).catch(function () {});
-    }));
-  }
-
-  function wrapLines(text, maxW) {
-    var words = text.split(/\s+/).filter(Boolean), lines = [], cur = '';
-    words.forEach(function (w) {
-      var t = cur ? cur + ' ' + w : w;
-      if (cur && ctx.measureText(t).width > maxW) { lines.push(cur); cur = w; } else cur = t;
-    });
-    if (cur) lines.push(cur);
-    return lines;
-  }
-
-  function fit(text, fam, maxW, maxLines, start, min) {
-    for (var s = start; s >= min; s -= 3) {
-      ctx.font = fontSpec(fam, s);
-      var lines = wrapLines(text, maxW);
-      var ok = lines.length <= maxLines && lines.every(function (l) { return ctx.measureText(l).width <= maxW; });
-      if (ok) return { size: s, lines: lines };
-    }
-    ctx.font = fontSpec(fam, min);
-    return { size: min, lines: wrapLines(text, maxW) };
-  }
-
-  function roundRect(x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-
   function drawScroll(x, y, w, h, text) {
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
@@ -238,80 +257,66 @@
     ctx.fillStyle = g;
     ctx.fillRect(x, y, w, h);
     ctx.restore();
-
     ctx.strokeStyle = '#e8b931'; ctx.lineWidth = 3;
-    roundRect(x + 12, y + 14, w - 24, h - 28, 8); ctx.stroke();
-
+    T.roundRect(ctx, x + 12, y + 14, w - 24, h - 28, 8); ctx.stroke();
     var rod = ctx.createLinearGradient(0, 0, 0, 16);
     rod.addColorStop(0, '#f6d77a'); rod.addColorStop(1, '#a8781c');
     [y - 10, y + h - 6].forEach(function (ry) {
       ctx.save(); ctx.translate(0, ry); ctx.fillStyle = rod;
-      roundRect(x - 14, 0, w + 28, 16, 8); ctx.fill(); ctx.restore();
+      T.roundRect(ctx, x - 14, 0, w + 28, 16, 8); ctx.fill(); ctx.restore();
     });
-
     var words = text.split(/\s+/).filter(Boolean);
     if (!words.length) return;
-    var innerW = w - 44, innerH = h - 70;
-    var size = Math.min(70, innerH / (words.length * 1.16));
-    ctx.font = fontSpec('Pattaya', size);
+    var innerW = w - 44, innerH = h - 70, size = Math.min(70, innerH / (words.length * 1.16));
+    ctx.font = T.fontSpec('Pattaya', size);
     var widest = Math.max.apply(null, words.map(function (wd) { return ctx.measureText(wd).width; }));
-    if (widest > innerW) { size = size * innerW / widest; ctx.font = fontSpec('Pattaya', size); }
+    if (widest > innerW) { size = size * innerW / widest; ctx.font = T.fontSpec('Pattaya', size); }
     var lh = size * 1.16, top = y + h / 2 - (words.length * lh) / 2 + lh / 2;
-    ctx.fillStyle = '#f7cf62';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#f7cf62'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     words.forEach(function (wd, i) { ctx.fillText(wd, x + w / 2, top + i * lh); });
   }
 
   function values() {
-    var to = f.to.value.trim();
-    if (to && !/^gửi\b/i.test(to)) to = 'Gửi ' + to;
-    var from = f.from.value.trim();
+    var to = f.to.value.trim(), from = f.from.value.trim();
+    if (to && !/^(gửi|kính gửi|dear|to)\s/i.test(to)) to = 'Gửi ' + to;
     return {
       title: f.title.value.trim(), wish: f.wish.value.trim(), to: to, from: from ? '— ' + from + ' —' : '',
-      tag: f.tag.value.trim(), cdOn: f.cdOn.checked, cdL: f.cdL.value.trim(), cdR: f.cdR.value.trim()
+      tag: f.tag.value.trim(), cdOn: OCCASIONS[state.occ].cd && f.cdOn.checked, cdL: f.cdL.value.trim(), cdR: f.cdR.value.trim()
     };
   }
 
-  var pending = false;
+  var pending = false, drawSeq = 0;
   function render() {
     if (pending) return;
     pending = true;
     requestAnimationFrame(function () { pending = false; draw(); });
   }
-
-  var drawSeq = 0;
   function draw() {
-    var seq = ++drawSeq;
-    var v = values(), t = findTpl(state.tpl);
+    var seq = ++drawSeq, v = values(), t = findTpl(state.tpl);
     var fonts = [
-      [fontSpec(state.font, 100), v.title || 'A'],
-      [fontSpec('Charm', 60), (v.wish + v.to + v.from) || 'A'],
-      [fontSpec('Pattaya', 60), (v.cdL + v.cdR) || 'A'],
-      ['700 34px "Quicksand"', (v.tag + 'tuka.vn').toUpperCase()]
+      [T.fontSpec(state.font, 100), v.title || 'A'],
+      [T.fontSpec('Charm', 60), (v.wish + v.to + v.from) || 'A'],
+      [T.fontSpec('Pattaya', 60), (v.cdL + v.cdR) || 'A'],
+      [T.fontSpec('Quicksand', 34), (v.tag + 'tuka.vn').toUpperCase()]
     ];
-    Promise.all([loadBg(t.id), ensureFonts(fonts)]).then(function (r) {
-      if (seq !== drawSeq) return; // đã có lần vẽ mới hơn
+    Promise.all([T.loadImage(bgSrc(t)), T.ensureFonts(fonts)]).then(function (r) {
+      if (seq !== drawSeq) return;
       paint(r[0], t, v);
       canvas.parentNode.classList.add('ready');
     });
   }
 
   function paint(bg, t, v) {
-    var light = !!t.light;
+    var p = pal(t);
     ctx.clearRect(0, 0, W, H);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    if (bg) ctx.drawImage(bg, 0, 0, W, H);
-    else { ctx.fillStyle = '#7f0c1f'; ctx.fillRect(0, 0, W, H); }
+    if (bg) ctx.drawImage(bg, 0, 0, W, H); else { ctx.fillStyle = '#7f0c1f'; ctx.fillRect(0, 0, W, H); }
 
-    // Nền sáng có họa tiết chạy qua giữa: phủ một quầng sáng mờ để chữ dễ đọc
-    if (light) {
+    if (t.glow) {
       var glow = ctx.createRadialGradient(W / 2, 640, 40, W / 2, 640, 520);
-      glow.addColorStop(0, 'rgba(255,250,244,.82)');
-      glow.addColorStop(.6, 'rgba(255,250,244,.55)');
-      glow.addColorStop(1, 'rgba(255,250,244,0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, W, H);
+      glow.addColorStop(0, 'rgba(255,250,244,.82)'); glow.addColorStop(.6, 'rgba(255,250,244,.55)'); glow.addColorStop(1, 'rgba(255,250,244,0)');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
     }
 
     var cd = v.cdOn && (v.cdL || v.cdR);
@@ -320,167 +325,81 @@
       if (v.cdL) drawScroll(26, sy, sw, sh, v.cdL);
       if (v.cdR) drawScroll(W - 26 - sw, sy, sw, sh, v.cdR);
     }
-    var maxW = cd ? 560 : 860;
-
-    var cTitle = light ? '#8e0e22' : '#fff3d6';
-    var cWish = light ? '#b0122f' : '#f2c45a';
-    var cSmall = light ? '#6d1020' : 'rgba(255,243,214,.92)';
+    var maxW = cd ? 560 : (t.svg ? 800 : 860);
 
     // Khối chữ giữa thiệp: Gửi … / Tiêu đề / Lời chúc / Ký tên
-    var parts = [];
-    if (v.to) { var a = fit(v.to, 'Charm', maxW, 1, 48, 30); parts.push({ fam: 'Charm', size: a.size, lines: a.lines, lh: 1.25, color: cSmall, gap: 26 }); }
-    if (v.title) { var b = fit(v.title, state.font, maxW, 2, cd ? 118 : 132, 54); parts.push({ fam: state.font, size: b.size, lines: b.lines, lh: 1.14, color: cTitle, gap: 30, big: true }); }
-    if (v.wish) { var c = fit(v.wish, 'Charm', maxW, 3, 62, 34); parts.push({ fam: 'Charm', size: c.size, lines: c.lines, lh: 1.3, color: cWish, gap: 30 }); }
-    if (v.from) { var d = fit(v.from, 'Charm', maxW, 1, 46, 28); parts.push({ fam: 'Charm', size: d.size, lines: d.lines, lh: 1.25, color: cSmall, gap: 0 }); }
+    var parts = [], a;
+    if (v.to) { a = T.fit(ctx, v.to, 'Charm', maxW, 1, 48, 30); parts.push({ fam: 'Charm', a: a, lh: 1.25, color: p.small, gap: 26 }); }
+    if (v.title) { a = T.fit(ctx, v.title, state.font, maxW, 2, cd ? 118 : 132, 54); parts.push({ fam: state.font, a: a, lh: 1.14, color: p.title, gap: 30, big: true }); }
+    if (v.wish) { a = T.fit(ctx, v.wish, 'Charm', maxW, 3, 62, 34); parts.push({ fam: 'Charm', a: a, lh: 1.3, color: p.wish, gap: 30 }); }
+    if (v.from) { a = T.fit(ctx, v.from, 'Charm', maxW, 1, 46, 28); parts.push({ fam: 'Charm', a: a, lh: 1.25, color: p.small, gap: 0 }); }
 
     var total = 0;
-    parts.forEach(function (p, i) { total += p.lines.length * p.size * p.lh + (i < parts.length - 1 ? p.gap : 0); });
+    parts.forEach(function (q, i) { total += q.a.lines.length * q.a.size * q.lh + (i < parts.length - 1 ? q.gap : 0); });
     var y = Math.max(170, 640 - total / 2);
-
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    parts.forEach(function (p) {
-      ctx.font = fontSpec(p.fam, p.size);
-      ctx.fillStyle = p.color;
+    parts.forEach(function (q) {
+      ctx.font = T.fontSpec(q.fam, q.a.size);
+      ctx.fillStyle = q.color;
       ctx.save();
-      if (!light) { ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = p.big ? 26 : 16; ctx.shadowOffsetY = 3; }
-      p.lines.forEach(function (l) {
-        var lh = p.size * p.lh;
-        ctx.fillText(l, W / 2, y + lh / 2);
-        y += lh;
-      });
+      if (p.shadow) { ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = q.big ? 26 : 16; ctx.shadowOffsetY = 3; }
+      q.a.lines.forEach(function (l) { var lh = q.a.size * q.lh; ctx.fillText(l, W / 2, y + lh / 2); y += lh; });
       ctx.restore();
-      y += p.gap;
+      y += q.gap;
     });
 
-    // Dòng cuối dạng viên thuốc
     if (v.tag) {
       var txt = v.tag.toUpperCase();
-      ctx.font = '700 34px "Quicksand", sans-serif';
-      var sp = 6, tw = 0;
-      for (var i = 0; i < txt.length; i++) tw += ctx.measureText(txt[i]).width + (i < txt.length - 1 ? sp : 0);
-      var pw = tw + 96, ph = 78, px = (W - pw) / 2, py = 1200 - ph / 2;
-      ctx.fillStyle = light ? 'rgba(142,14,34,.9)' : 'rgba(25,6,6,.55)';
-      roundRect(px, py, pw, ph, ph / 2); ctx.fill();
-      ctx.fillStyle = '#fff3d6';
-      ctx.textAlign = 'left';
-      var x = (W - tw) / 2;
-      for (var j = 0; j < txt.length; j++) { ctx.fillText(txt[j], x, 1201); x += ctx.measureText(txt[j]).width + sp; }
+      ctx.font = T.fontSpec('Quicksand', 34);
+      var tw = T.spacedWidth(ctx, txt, 6), pw = tw + 96, ph = 78;
+      ctx.fillStyle = p.pill;
+      T.roundRect(ctx, (W - pw) / 2, 1200 - ph / 2, pw, ph, ph / 2); ctx.fill();
+      ctx.fillStyle = p.pillText;
+      T.spacedText(ctx, txt, W / 2, 1201, 6);
     }
 
-    // Dấu nhỏ góc phải
     ctx.textAlign = 'right';
-    ctx.font = '700 26px "Quicksand", sans-serif';
-    ctx.fillStyle = light ? 'rgba(110,16,32,.55)' : 'rgba(255,248,231,.55)';
+    ctx.font = T.fontSpec('Quicksand', 26);
+    ctx.fillStyle = p.wm;
     ctx.fillText('tuka.vn', W - 30, H - 32);
   }
 
-  // ====== Xuất ảnh ======
-  var ua = navigator.userAgent || '';
-  var inApp = /FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\/|TikTok|musical_ly/i.test(ua);
-  var lastUrl = null;
-
-  function getBlob() {
-    return new Promise(function (res) {
-      if (canvas.toBlob) canvas.toBlob(function (b) { res(b); }, 'image/jpeg', 0.93);
-      else {
-        var bin = atob(canvas.toDataURL('image/jpeg', 0.93).split(',')[1]), arr = new Uint8Array(bin.length);
-        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        res(new Blob([arr], { type: 'image/jpeg' }));
-      }
-    });
-  }
-  function fileName() { return 'thiep-' + state.tpl + '-tuka.jpg'; }
-
-  var btnSave = $('#btn-save'), btnShare = $('#btn-share');
-
-  btnSave.addEventListener('click', function () {
-    btnSave.disabled = true;
-    getBlob().then(function (blob) {
-      btnSave.disabled = false;
-      if (!blob) return;
-      if (lastUrl) URL.revokeObjectURL(lastUrl);
-      lastUrl = URL.createObjectURL(blob);
-      var method = 'preview';
-      if (!inApp) {
-        var a = document.createElement('a');
-        a.href = lastUrl; a.download = fileName();
-        document.body.appendChild(a); a.click(); a.remove();
-        method = 'download';
-      }
-      track('card_save', { template: state.tpl, method: method });
-      openSheet(method === 'download' ? 'saved' : 'hold');
-    });
-  });
-
-  // Nút "Gửi" chỉ hiện khi trình duyệt chia sẻ được file ảnh (đa số điện thoại)
-  try {
-    var probe = new File([new Blob(['x'], { type: 'image/jpeg' })], 'a.jpg', { type: 'image/jpeg' });
-    if (navigator.canShare && navigator.canShare({ files: [probe] })) btnShare.hidden = false;
-  } catch (e) { /* không hỗ trợ */ }
-
-  btnShare.addEventListener('click', function () {
-    getBlob().then(function (blob) {
-      if (!blob) return;
-      var file = new File([blob], fileName(), { type: 'image/jpeg' });
-      if (lastUrl) URL.revokeObjectURL(lastUrl);
-      lastUrl = URL.createObjectURL(blob);
-      navigator.share({ files: [file], title: 'Thiệp chúc Tết', text: 'Thiệp chúc Tết tạo tại tuka.vn' }).then(function () {
-        track('card_share', { template: state.tpl });
-        openSheet('shared');
-      }).catch(function () { /* người dùng hủy */ });
-    });
-  });
-
-  // ====== Hộp gợi ý tải app ======
-  var sheet = $('#app-sheet');
+  // ====== Lưu / gửi + hộp gợi ý ======
+  var sheet = T.setupSheet($('#app-sheet'));
   var COPY = {
     saved: ['Đã lưu thiệp', 'Thiệp của bạn đã sẵn sàng!', 'Ảnh đã được tải về máy. Nếu chưa thấy, nhấn giữ vào ảnh để lưu.'],
     hold: ['Sắp xong rồi', 'Nhấn giữ ảnh để lưu', 'Nhấn giữ vào ảnh thiệp rồi chọn “Lưu ảnh” để lưu vào máy.'],
-    shared: ['Đã gửi thiệp', 'Người nhận sẽ thích lắm!', 'Gửi thêm cho người khác? Đổi tên người nhận rồi bấm Gửi lần nữa.'],
-    vip: ['Mẫu VIP', '', 'Mẫu này và nhiều mẫu thiệp cao cấp khác có trong app TuKA, miễn phí tải về.']
+    shared: ['Đã gửi thiệp', 'Người nhận sẽ thích lắm!', 'Gửi thêm cho người khác? Đổi tên người nhận rồi bấm Gửi lần nữa.']
   };
-  function openSheet(mode, tpl) {
-    var c = COPY[mode];
-    $('#sheet-kicker').textContent = c[0];
-    $('#sheet-title').textContent = mode === 'vip' ? 'Mẫu “' + tpl.name + '” có trong app' : c[1];
-    $('#sheet-hint').textContent = c[2];
-    var img = $('#sheet-img');
-    img.src = mode === 'vip' ? IMG + tpl.thumb : lastUrl;
-    sheet.setAttribute('data-mode', mode);
-    $('.sheet-later', sheet).textContent = mode === 'vip' ? 'Chọn mẫu miễn phí' : 'Để sau, tạo thiệp khác';
-    document.documentElement.classList.add('sheet-open');
-    if (sheet.showModal) { if (!sheet.open) sheet.showModal(); } else sheet.setAttribute('open', '');
-    track('card_sheet_view', { mode: mode, template: tpl ? tpl.id : state.tpl });
-  }
-  function closeSheet() {
-    if (sheet.close && sheet.open) sheet.close(); else sheet.removeAttribute('open');
-    document.documentElement.classList.remove('sheet-open');
-  }
-  sheet.addEventListener('close', function () { document.documentElement.classList.remove('sheet-open'); });
-  sheet.addEventListener('click', function (e) {
-    // Nút Store khi app chưa lên kệ trỏ về #tai-ngay: đóng hộp để cuộn tới khối tải app
-    if (e.target.closest('[data-close]') || e.target.closest('a[href^="#"]') || e.target === sheet) closeSheet();
+  T.setupExport({
+    canvas: canvas, save: $('#btn-save'), share: $('#btn-share'), kind: 'greeting',
+    template: function () { return state.tpl; },
+    fileName: function () { return 'thiep-' + state.occ + '-' + state.tpl + '-tuka.jpg'; },
+    shareTitle: 'Thiệp chúc mừng', shareText: 'Thiệp tạo tại tuka.vn',
+    done: function (mode, url) {
+      var c = COPY[mode];
+      sheet.open({ mode: mode, kicker: c[0], title: c[1], hint: c[2], img: url, template: state.tpl, kind: 'greeting' });
+    }
   });
-
-  // Thanh nút lưu đáy màn hình (mobile) chỉ hiện khi trình tạo thiệp đang trong khung nhìn
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { document.body.classList.toggle('maker-in', e[0].isIntersecting); }, { rootMargin: '-45% 0px -35% 0px' })
-      .observe($('#tao-thiep'));
-  } else document.body.classList.add('maker-in');
-
-  // Mobile: thanh tab dính ngay dưới khung xem trước (cần biết chiều cao khung)
-  var pv = $('.maker-preview');
-  function setPv() { document.documentElement.style.setProperty('--pv-h', pv.offsetHeight + 'px'); }
-  if (window.ResizeObserver) new ResizeObserver(setPv).observe(pv); else window.addEventListener('resize', setPv);
-  setPv();
+  T.setupLayout($('#tao-thiep'), $('.maker-preview'));
 
   // ====== Khởi động ======
-  loadDraft();
-  var q = (location.search.match(/[?&]mau=([\w-]+)/) || [])[1];
-  $$('input[name="font"]').forEach(function (r) { r.checked = r.value === state.font; });
-  syncCd();
-  if (q && findTpl(q) && !findTpl(q).vip) selectTpl(q, true); // ?mau=dao-hong từ trang khác
+  var d = store.load();
+  if (d) {
+    Object.keys(f).forEach(function (k) { if (k in d) { if (f[k].type === 'checkbox') f[k].checked = !!d[k]; else f[k].value = d[k]; } });
+    if (d.font) state.font = d.font;
+    if (OCCASIONS[d.occ]) state.occ = d.occ;
+    if (findTpl(d.tpl) && !findTpl(d.tpl).vip) state.tpl = d.tpl;
+  }
+  $$('input[name="font"]', form).forEach(function (r) { r.checked = r.value === state.font; });
+  selectOcc(state.occ, false);
+  // ?dip=valentine hoặc ?mau=sv-tulip từ trang khác
+  var qOcc = (location.search.match(/[?&]dip=([\w-]+)/) || [])[1];
+  var qTpl = (location.search.match(/[?&]mau=([\w-]+)/) || [])[1];
+  var qt = qTpl && findTpl(qTpl);
+  if (!qOcc && qt && qt.occ[0] !== '*' && qt.occ.indexOf(state.occ) < 0) qOcc = qt.occ[0];
+  if (qOcc && OCCASIONS[qOcc]) selectOcc(qOcc, true);
+  if (qt && !qt.vip && tplsFor(state.occ).indexOf(qt) > -1) selectTpl(qTpl, true);
   else selectTpl(state.tpl, false);
-  syncChips();
 })();

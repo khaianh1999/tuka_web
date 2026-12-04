@@ -15,6 +15,12 @@
     <image:image><image:loc>https://tuka.vn/assets/images/thiep/do-son.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://tuka.vn/thiep-cuoi.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tuka.vn/blog/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>

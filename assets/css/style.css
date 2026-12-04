@@ -626,7 +626,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: 700; color: var(--gold-so
 .card-stage.ready .card-fallback { visibility: hidden; }
 
 .maker-panel { padding: 18px; border-radius: 22px; background: rgba(255, 248, 231, .04); border: 1px solid var(--line-dark); }
-.m-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: rgba(0, 0, 0, .35); margin-bottom: 16px; }
+.m-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(0, 0, 0, .35); margin-bottom: 16px; }
 .m-tabs button { min-height: 44px; padding: 6px 4px; border: 0; border-radius: 10px; background: transparent; color: rgba(255, 248, 231, .75); font: 700 14.5px/1.2 var(--sans); cursor: pointer; transition: background .2s, color .2s; }
 .m-tabs button[aria-selected="true"] { background: var(--gold-soft); color: var(--night); }
 .m-panel { min-height: 220px; }
@@ -768,3 +768,29 @@ html.sheet-open { overflow: hidden; }
 .hero-alt:hover b { color: #fff; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .on-light .btn-ghost { color: var(--son); }
+
+/* ====== Thanh chọn dịp lễ (tao-thiep) + liên kết thiệp cưới ====== */
+.occ-bar { display: flex; gap: 8px; margin: 0 0 22px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding: 2px 0 4px; }
+.occ-bar::-webkit-scrollbar { display: none; }
+.occ-bar button, .occ-wed { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255, 243, 214, .2); background: rgba(255, 255, 255, .05); color: rgba(255, 248, 231, .9); font: 700 14.5px/1.2 var(--sans); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.occ-bar button[aria-checked="true"] { background: var(--son); border-color: var(--son); color: #fff; box-shadow: 0 6px 18px -8px rgba(200, 16, 46, .9); }
+.occ-bar button:focus-visible, .occ-wed:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.occ-wed { border-color: rgba(242, 196, 90, .55); color: var(--gold-soft); }
+.occ-wed svg { width: 18px; height: 18px; }
+@media (hover: hover) { .occ-bar button:hover, .occ-wed:hover { border-color: var(--gold-soft); } }
+.occ-links { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 24px; }
+.occ-links li { padding: 12px 0; border-bottom: 1px solid rgba(31, 26, 23, .1); font-weight: 700; }
+.occ-links a { color: var(--son); }
+.occ-links span { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: rgba(31, 26, 23, .65); }
+.ff-vibes { font-family: "Great Vibes", cursive; font-weight: 400; }
+.ff-playfair { font-family: "Playfair Display", serif; font-style: italic; font-weight: 400; }
+.maker-wed .m-tabs button { font-size: 13.5px; }
+.lunar-out { margin: 8px 0 0; min-height: 1.4em; font-size: 14px; color: var(--gold-soft); }
+.m-tip { margin: 16px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(242, 196, 90, .1); border: 1px dashed rgba(242, 196, 90, .35); font-size: 13.5px; color: rgba(255, 248, 231, .82); }
+.m-tip b { color: var(--gold-soft); }
+.m-input[type="date"], .m-input[type="time"] { color-scheme: dark; }
+@media (max-width: 900px) {
+  .occ-bar { margin: 0 -16px 10px; padding-inline: 16px; }
+  .occ-bar button, .occ-wed { min-height: 38px; padding: 7px 14px; font-size: 14px; }
+}
+.m-tabs button[hidden] { display: none; }

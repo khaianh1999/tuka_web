@@ -10,14 +10,17 @@ website/
 ├── blog/
 │   ├── index.html           # Danh sách bài (CollectionPage + ItemList)
 │   └── {slug}.html          # Mỗi bài một file, dùng chung CSS
-├── tao-thiep.html           # Công cụ tạo thiệp online (canvas, chạy hoàn toàn trên trình duyệt)
+├── tao-thiep.html           # Công cụ tạo thiệp online theo dịp lễ (canvas, chạy hoàn toàn trên trình duyệt)
+├── thiep-cuoi.html          # Công cụ tạo thiệp cưới online (tự đổi âm lịch, tên từng khách mời)
 ├── chinh-sach-bao-mat.html  # Chính sách bảo mật (dùng cho Google Play / App Store)
 ├── 404.html                 # noindex, bắn event page_not_found
 ├── assets/
 │   ├── css/style.css        # CSS dùng chung toàn site (token màu ở :root)
 │   ├── js/main.js           # Link Store, đếm ngược Tết, menu, sự kiện GA4
-│   ├── js/tao-thiep.js      # Trình tạo thiệp: TEMPLATES, vẽ canvas 1080×1350, lưu/chia sẻ, hộp gợi ý tải app
-│   └── images/              # og-image, cover blog (1200×675), mau/*.webp (nền mẫu thiệp), icon
+│   ├── js/thiep-core.js     # Lõi dùng chung: font, ngắt dòng, tabs, chips, nháp, lưu/chia sẻ ảnh, hộp gợi ý tải app
+│   ├── js/tao-thiep.js      # Thiệp theo dịp: OCCASIONS, TEMPLATES, vẽ canvas 1080×1350
+│   ├── js/thiep-cuoi.js     # Thiệp cưới: TEMPLATES, âm lịch (Hồ Ngọc Đức), bố cục tên/ngày/địa điểm
+│   └── images/              # og-image, cover blog (1200×675), mau/*.webp|*.svg (nền mẫu thiệp; cuoi-* cho thiệp cưới), icon
 ├── sitemap.xml · robots.txt · site.webmanifest · favicon.svg · llms.txt
 ```
 
@@ -35,7 +38,7 @@ website/
 
 ## Design system
 
-Theo tài liệu dự án mục 6 (theme Tết): đỏ son `--son #C8102E`, vàng kim `--gold #E8B931` / `--gold-soft #F2C45A`, nền đêm `--night #120807`, nền giấy `--paper #FFF6E5`, chữ `--ink #1F1A17`. Font: **Quicksand** cho toàn site (chữ thân 500, tiêu đề 700; điểm nhấn `<em>` chỉ đổi màu, không nghiêng). Dancing Script / Charm / Pattaya chỉ dùng cho xem trước thiệp. Độ phân giải video ghi là **Full HD**. Không đặt chữ nhỏ màu vàng trên nền sáng.
+Theo tài liệu dự án mục 6 (theme Tết): đỏ son `--son #C8102E`, vàng kim `--gold #E8B931` / `--gold-soft #F2C45A`, nền đêm `--night #120807`, nền giấy `--paper #FFF6E5`, chữ `--ink #1F1A17`. Font: **Quicksand** cho toàn site (chữ thân 500, tiêu đề 700; điểm nhấn `<em>` chỉ đổi màu, không nghiêng). Dancing Script / Charm / Pattaya / Great Vibes / Playfair Display chỉ dùng cho xem trước thiệp. Độ phân giải video ghi là **Full HD**. Không đặt chữ nhỏ màu vàng trên nền sáng.
 
 Section sáng thêm class `on-light` (em màu đỏ), section tối thêm class `dark`. Phần tử muốn hiện dần khi cuộn: class `reveal`.
 
@@ -49,13 +52,14 @@ Section sáng thêm class `on-light` (em màu đỏ), section tối thêm class 
 | `faq_open` | `question` | Mở một câu hỏi FAQ |
 | `article_read` | `percent` (25/50/75/100), `article` | Đọc bài blog |
 | `page_not_found` | `page_path`, `referrer` | Vào trang 404 |
-| `card_template` | `template` | Chọn mẫu ở trang tạo thiệp |
-| `card_save` | `template`, `method` (download/preview) | Bấm "Lưu ảnh thiệp" (preview = trình duyệt trong app Zalo/FB, chỉ hiện ảnh để nhấn giữ) |
-| `card_share` | `template` | Gửi thiệp qua Web Share thành công |
+| `card_occasion` | `occasion` | Đổi dịp lễ ở trang tạo thiệp |
+| `card_template` | `template`, `occasion` hoặc `kind` (wedding) | Chọn mẫu ở trang tạo thiệp / thiệp cưới |
+| `card_save` | `template`, `method` (download/preview), `kind` | Bấm "Lưu ảnh thiệp" (preview = trình duyệt trong app Zalo/FB, chỉ hiện ảnh để nhấn giữ) |
+| `card_share` | `template`, `kind` | Gửi thiệp qua Web Share thành công |
 | `card_vip_click` | `template` | Chạm mẫu VIP (chỉ có trong app) |
-| `card_sheet_view` | `mode` (saved/hold/shared/vip), `template` | Hộp gợi ý tải app hiện ra |
+| `card_sheet_view` | `mode` (saved/hold/shared/vip), `template`, `kind` | Hộp gợi ý tải app hiện ra |
 
-`content_group` được set trong `gtag('config')`: `blog`, `legal`, `404`, `tool` (trang tạo thiệp) (trang chủ để mặc định). Khi thêm nút mới: nút tải app dùng `data-store` + `data-placement`, CTA khác dùng `data-cta`.
+`content_group` được set trong `gtag('config')`: `blog`, `legal`, `404`, `tool` (trang tạo thiệp, thiệp cưới) (trang chủ để mặc định). Khi thêm nút mới: nút tải app dùng `data-store` + `data-placement`, CTA khác dùng `data-cta`.
 
 ## Bản đồ từ khóa (mỗi URL một cụm chính, không giẫm chân nhau)
 
@@ -63,7 +67,8 @@ Section sáng thêm class `on-light` (em màu đỏ), section tối thêm class 
 |---|---|---|
 | `/` | app làm video Tết | làm video Tết từ ảnh, thiệp chúc Tết, video kỷ niệm, TuKA |
 | `/blog/cach-lam-video-tet-tu-anh.html` | cách làm video Tết | làm video từ ảnh trên điện thoại, ghép ảnh thành video có nhạc |
-| `/tao-thiep.html` | tạo thiệp chúc Tết online | làm thiệp Tết online miễn phí, thiệp Tết có câu đối |
+| `/tao-thiep.html` | tạo thiệp chúc Tết online | làm thiệp Tết online miễn phí, thiệp Tết có câu đối, thiệp Giáng sinh / 8/3 / 20/11 / sinh nhật online |
+| `/thiep-cuoi.html` | tạo thiệp cưới online | thiệp cưới online miễn phí, thiệp cưới có ngày âm lịch, thiệp mời cưới ghi tên khách |
 | `/blog/mau-thiep-chuc-tet-2027.html` | thiệp chúc Tết 2027 | mẫu thiệp Tết đẹp, cách tự làm thiệp Tết |
 | `/blog/cau-doi-tet-hay-y-nghia.html` | câu đối Tết hay | câu đối Tết 2027, câu đối 7 chữ |
 | `/blog/loi-chuc-tet-2027-hay-y-nghia.html` | lời chúc Tết 2027 | chúc Tết bố mẹ, đồng nghiệp, người yêu |
@@ -75,9 +80,10 @@ Bài mới phải chọn cụm từ khóa **chưa có** trong bảng, rồi thê
 ## Trang tạo thiệp online
 
 - Web chỉ tạo **thiệp** (ảnh). **Video** luôn dẫn về app; mọi nút lưu/gửi thiệp đều mở hộp gợi ý tải app (`#app-sheet`).
-- Thêm mẫu: đặt nền 4:5 vào `assets/images/mau/{id}.webp`, thêm một dòng vào `TEMPLATES` trong `tao-thiep.js` (`light: true` nếu nền sáng; `vip: true` + `thumb` nếu chỉ có trong app). Dịp mới thì thêm vào `OCCASIONS`.
+- Thêm mẫu: đặt nền 1080×1350 vào `assets/images/mau/{id}.webp` (hoặc `.svg` + `svg: true`), thêm một dòng vào `TEMPLATES` trong `tao-thiep.js`: `occ` là danh sách dịp (`'*'` = mọi dịp), `pal` là bảng màu chữ trong `PAL`, `glow: true` nếu nền rối cần quầng sáng sau chữ, `vip: true` + `thumb` nếu chỉ có trong app. Dịp mới thì thêm vào `OCCASIONS` (tiêu đề, lời chúc, gợi ý; `cd: true` để hiện tab câu đối) và một nút `data-occ` trong `.occ-bar`.
+- Thiệp cưới (`thiep-cuoi.js`): mỗi mẫu có `top`/`bottom` (vùng chữ theo chiều dọc, chừa chỗ cho hoa văn), `maxW` và bảng màu `pal`. Chữ tự co cho vừa vùng.
 - Câu đối gợi ý phải là dân gian hoặc tự viết (lấy từ bài câu đối). Không chép lời bài hát.
-- Link thẳng tới một mẫu: `tao-thiep.html?mau={id}`.
+- Link thẳng: `tao-thiep.html?dip={occasion}&mau={id}`, `thiep-cuoi.html?mau={id}`.
 
 ## Viết bài blog mới — checklist
 

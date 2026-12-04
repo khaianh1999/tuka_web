@@ -4,7 +4,8 @@
 
 ## Trang chính
 - [Trang chủ](https://tuka.vn/): tính năng, mẫu video và thiệp Tết, bảng giá, hỏi đáp
-- [Tạo thiệp chúc Tết online](https://tuka.vn/tao-thiep.html): công cụ miễn phí trên web, chọn mẫu, sửa lời chúc, câu đối, lưu ảnh 1080×1350. Làm video Tết cần tải app.
+- [Tạo thiệp online](https://tuka.vn/tao-thiep.html): công cụ miễn phí trên web cho Tết (có câu đối), Giáng sinh, Valentine, 8/3, 20/10, 20/11, sinh nhật, tốt nghiệp, Trung thu, khai giảng. Chọn mẫu, sửa lời chúc, lưu ảnh 1080×1350. Làm video cần tải app.
+- [Tạo thiệp cưới online](https://tuka.vn/thiep-cuoi.html): 10 mẫu thiệp cưới miễn phí, tự đổi ngày âm lịch kèm năm can chi, ghi tên từng khách mời, lưu ảnh 1080×1350.
 - [Chính sách bảo mật](https://tuka.vn/chinh-sach-bao-mat.html)
 
 ## Cẩm nang
