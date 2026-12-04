@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://tuka.site/sitemap.xml
+Sitemap: https://tuka.vn/sitemap.xml

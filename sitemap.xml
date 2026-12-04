@@ -1,62 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://tuka.site/</loc>
+    <loc>https://tuka.vn/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://tuka.site/assets/images/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://tuka.vn/assets/images/og-image.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://tuka.site/blog/</loc>
+    <loc>https://tuka.vn/tao-thiep.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/thiep/do-son.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tuka.vn/blog/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tuka.site/blog/cach-lam-video-tet-tu-anh.html</loc>
+    <loc>https://tuka.vn/blog/cach-lam-video-tet-tu-anh.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://tuka.site/assets/images/blog/cach-lam-video-tet-tu-anh.jpg</image:loc></image:image>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/cach-lam-video-tet-tu-anh.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://tuka.site/blog/mau-thiep-chuc-tet-2027.html</loc>
+    <loc>https://tuka.vn/blog/mau-thiep-chuc-tet-2027.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/mau-thiep-chuc-tet-2027.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tuka.vn/blog/cau-doi-tet-hay-y-nghia.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://tuka.site/assets/images/blog/mau-thiep-chuc-tet-2027.jpg</image:loc></image:image>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/cau-doi-tet-hay-y-nghia.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://tuka.site/blog/cau-doi-tet-hay-y-nghia.html</loc>
+    <loc>https://tuka.vn/blog/loi-chuc-tet-2027-hay-y-nghia.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://tuka.site/assets/images/blog/cau-doi-tet-hay-y-nghia.jpg</image:loc></image:image>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/loi-chuc-tet-2027-hay-y-nghia.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://tuka.site/blog/loi-chuc-tet-2027-hay-y-nghia.html</loc>
+    <loc>https://tuka.vn/blog/video-tong-ket-nam-gia-dinh.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://tuka.site/assets/images/blog/loi-chuc-tet-2027-hay-y-nghia.jpg</image:loc></image:image>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/video-tong-ket-nam-gia-dinh.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://tuka.site/blog/video-tong-ket-nam-gia-dinh.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image><image:loc>https://tuka.site/assets/images/blog/video-tong-ket-nam-gia-dinh.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://tuka.site/blog/tet-2027-vao-ngay-nao.html</loc>
+    <loc>https://tuka.vn/blog/tet-2027-vao-ngay-nao.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://tuka.site/assets/images/blog/tet-2027-vao-ngay-nao.jpg</image:loc></image:image>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/tet-2027-vao-ngay-nao.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://tuka.site/chinh-sach-bao-mat.html</loc>
+    <loc>https://tuka.vn/chinh-sach-bao-mat.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
