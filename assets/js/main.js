@@ -18,6 +18,14 @@
 
   document.documentElement.classList.add('js');
 
+  // Header: trong suốt ở đầu trang, có nền mờ khi đã cuộn xuống
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onHeader = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onHeader, { passive: true });
+    onHeader();
+  }
+
   // ====== GA4 helper ======
   function track(name, params) {
     try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) { /* bỏ qua */ }
