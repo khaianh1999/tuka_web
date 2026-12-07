@@ -728,12 +728,25 @@ html.sheet-open { overflow: hidden; }
   .maker-head h1 { font-size: 1.6rem; line-height: 1.2; }
   .maker-head .lead { font-size: 14.5px; margin-top: 6px; }
   .maker-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  /* Xem trước dính trên cùng để vừa sửa vừa thấy thiệp */
-  .maker-preview { top: 60px; z-index: 6; margin-inline: -16px; padding: 10px 16px 8px; background: var(--night); }
-  .card-stage { width: min(100%, calc(36svh * .8)); border-radius: 14px; }
-  .maker-panel { padding: 12px 0 84px; border: 0; background: none; }
+  /* Xem trước dính trên cùng để vừa sửa vừa thấy thiệp.
+     --hdr: chiều cao header (0 khi đang gõ), --pv-h / --tabs-h do thiep-core.js đo. */
+  :root { --hdr: 68px; }
+  html.m-typing { --hdr: 0px; }
+  html:has(.page-maker) { scroll-padding: calc(var(--hdr) + var(--pv-h, 0px) + var(--tabs-h, 52px) + 8px) 0 96px; }
+  html.m-typing:has(.page-maker) { scroll-padding-bottom: 12px; }
+  .page-maker .site-header { transition: transform .25s ease; }
+  .m-typing .page-maker .site-header { transform: translateY(-100%); }
+  .maker-preview { top: var(--hdr); z-index: 6; margin-inline: -16px; padding: 10px 16px 8px; background: var(--night); transition: top .25s ease, padding .25s ease; }
+  .card-stage { width: min(100%, calc(34svh * .8)); border-radius: 14px; transition: width .25s ease; }
+  /* Đang gõ: thiệp thu nhỏ (cao ~160px) nhưng vẫn đọc được chữ, nhường chỗ cho ô nhập + bàn phím */
+  .m-typing .maker-preview { padding-block: 6px 4px; }
+  .m-typing .card-stage { width: min(100%, 128px, calc(20svh * .8)); border-radius: 10px; }
+  /* Bảng chỉnh luôn cao ít nhất một màn: đổi tab không làm trang giật, khung xem trước không trôi mất */
+  .maker-panel { min-height: calc(100svh - var(--hdr) - var(--pv-h, 0px)); padding: 10px 0 96px; border: 0; background: none; }
   .m-panel { min-height: 0; }
-  .m-tabs { position: sticky; top: calc(60px + var(--pv-h, 0px)); z-index: 5; box-shadow: 0 0 0 6px var(--night); background: #0b0504; }
+  /* Khung xem trước co giãn khi mở/đóng bàn phím: không để trình duyệt tự bù cuộn (gây lộ khối dưới) */
+  .maker-grid { overflow-anchor: none; }
+  .m-tabs { position: sticky; top: calc(var(--hdr) + var(--pv-h, 0px)); z-index: 5; margin-bottom: 12px; box-shadow: 0 0 0 6px var(--night); background: #0b0504; transition: top .25s ease; }
   .tpl-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86px; overflow-x: auto; margin-inline: -16px; padding: 4px 16px 6px; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
   .tpl-grid::-webkit-scrollbar { display: none; }
   .tpl { scroll-snap-align: start; }
@@ -745,11 +758,12 @@ html.sheet-open { overflow: hidden; }
   /* Thanh nút lưu cố định đáy màn hình khi đang ở trình tạo thiệp */
   .maker-actions { position: fixed; z-index: 44; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(18, 8, 7, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line-dark); transform: translateY(110%); transition: transform .3s ease; }
   .maker-in .maker-actions { transform: none; }
-  .menu-open .maker-actions { transform: translateY(110%); }
+  .menu-open .maker-actions, .m-typing .maker-actions { transform: translateY(110%); }
   .upsell { grid-template-columns: 1fr; }
   .upsell-art { min-height: 300px; max-width: 400px; width: 100%; margin-inline: auto; }
 }
 @media (max-width: 600px) {
+  :root { --hdr: 60px; }
   .maker-head h1 { font-size: 1.45rem; }
   .sheet { width: 100%; max-width: 100%; max-height: 92svh; margin: auto 0 0; border-radius: 24px 24px 0 0; padding-bottom: env(safe-area-inset-bottom); }
   .sheet[open] { animation-name: sheet-up; }

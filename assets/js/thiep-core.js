@@ -151,13 +151,63 @@
   }
 
   // ====== Bố cục mobile: thanh lưu đáy màn hình + tab dính dưới khung xem trước ======
+  // Khi gõ chữ (bàn phím ảo mở): ẩn header + thanh lưu, thu nhỏ khung xem trước (html.m-typing),
+  // rồi cuộn để nhãn + ô nhập + gợi ý nằm gọn giữa thanh tab và bàn phím.
+  var FIELD = 'textarea.m-input, input.m-input:not([type="date"]):not([type="time"])';
   function setupLayout(section, preview) {
+    var root = document.documentElement, bar = $('.m-tabs', section);
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 900px)') : { matches: false };
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) { document.body.classList.toggle('maker-in', e[0].isIntersecting); }, { rootMargin: '-45% 0px -35% 0px' }).observe(section);
     } else document.body.classList.add('maker-in');
-    function setPv() { document.documentElement.style.setProperty('--pv-h', preview.offsetHeight + 'px'); }
+    function setPv() {
+      root.style.setProperty('--pv-h', preview.offsetHeight + 'px');
+      if (bar) root.style.setProperty('--tabs-h', bar.offsetHeight + 'px');
+    }
     if (window.ResizeObserver) new ResizeObserver(setPv).observe(preview); else window.addEventListener('resize', setPv);
     setPv();
+
+    var isField = function (el) { return !!(el && el.matches && el.matches(FIELD) && section.contains(el)); };
+    $$(FIELD, section).forEach(function (el) { el.setAttribute('enterkeyhint', 'done'); });
+
+    // Khối cần thấy khi gõ: nhãn phía trên, ô nhập và hàng gợi ý ngay dưới (nếu có)
+    function reveal(el) {
+      if (!mq.matches || document.activeElement !== el) return;
+      // Vị trí đáy thanh tab khi khung xem trước đã dính (header ẩn lúc gõ)
+      var vv = window.visualViewport, visTop = preview.offsetHeight + (bar ? bar.offsetHeight : 0) + 8;
+      var stuck = preview.getBoundingClientRect().top < 1;
+      var visBottom = (vv ? vv.offsetTop + vv.height : window.innerHeight) - 8;
+      var lab = el.id && $('label[for="' + el.id + '"]', section), next = el.nextElementSibling;
+      var r = el.getBoundingClientRect(), top = lab ? Math.min(r.top, lab.getBoundingClientRect().top) : r.top, bottom = r.bottom;
+      if (next && next.classList.contains('chips')) bottom = Math.max(bottom, next.getBoundingClientRect().bottom);
+      if (bottom - top > visBottom - visTop) bottom = r.bottom;
+      // Chưa dính (đang ở đầu trang): cuộn để khung xem trước dính lên đỉnh, ô nhập ngay dưới thanh tab
+      var dy = !stuck || top < visTop ? top - visTop : bottom > visBottom ? Math.min(bottom - visBottom, top - visTop) : 0;
+      if (Math.abs(dy) > 2) window.scrollBy({ top: dy, behavior: 'smooth' });
+    }
+    var tOut, tIn;
+    section.addEventListener('focusin', function (e) {
+      if (!mq.matches || !isField(e.target)) return;
+      clearTimeout(tOut); clearTimeout(tIn);
+      root.classList.add('m-typing');
+      // đợi bàn phím + hiệu ứng thu khung xem trước xong mới căn
+      tIn = setTimeout(function () { reveal(e.target); }, 340);
+    });
+    section.addEventListener('focusout', function () {
+      clearTimeout(tOut);
+      tOut = setTimeout(function () { if (!isField(document.activeElement)) root.classList.remove('m-typing'); }, 150);
+    });
+    if (window.visualViewport) {
+      var tVv;
+      window.visualViewport.addEventListener('resize', function () {
+        clearTimeout(tVv);
+        tVv = setTimeout(function () { if (isField(document.activeElement)) reveal(document.activeElement); }, 120);
+      });
+    }
+    // Enter = "Xong": đóng bàn phím (lời chúc tự xuống dòng trên thiệp, không cần Enter)
+    section.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && mq.matches && isField(e.target)) { e.preventDefault(); e.target.blur(); }
+    });
   }
 
   // ====== Hộp gợi ý tải app ======
