@@ -76,13 +76,13 @@
 
   // Bảng màu chữ: dark (nền tối, mặc định) và các bảng cho nền sáng
   var PAL = {
-    dark: { title: '#fff3d6', wish: '#f2c45a', small: 'rgba(255,243,214,.92)', pill: 'rgba(25,6,6,.55)', pillText: '#fff3d6', wm: 'rgba(255,248,231,.55)', shadow: true },
-    red: { title: '#8e0e22', wish: '#b0122f', small: '#6d1020', pill: 'rgba(142,14,34,.9)', pillText: '#fff3d6', wm: 'rgba(110,16,32,.55)' },
-    pink: { title: '#a3123d', wish: '#d23c63', small: '#7e2b42', pill: '#c2185b', pillText: '#fff', wm: 'rgba(140,30,60,.5)' },
-    violet: { title: '#5a3ea6', wish: '#d6457a', small: '#4a4170', pill: '#7c5cd6', pillText: '#fff', wm: 'rgba(80,60,140,.5)' },
-    brown: { title: '#6b3f1f', wish: '#a2471f', small: '#5a4632', pill: '#8a5a2b', pillText: '#fff8ec', wm: 'rgba(100,70,40,.5)' },
-    gold: { title: '#7a5a1e', wish: '#a23a2a', small: '#5e4a2a', pill: '#8b6a26', pillText: '#fff8ec', wm: 'rgba(110,80,30,.5)' },
-    green: { title: '#fff3d6', wish: '#f6d77a', small: 'rgba(255,243,214,.9)', pill: 'rgba(10,30,20,.55)', pillText: '#fff3d6', wm: 'rgba(255,248,231,.55)', shadow: true }
+    dark: { title: '#fff3d6', wish: '#f2c45a', small: 'rgba(255,243,214,.92)', pill: 'rgba(25,6,6,.55)', pillText: '#fff3d6', wm: 'rgba(255,248,231,.85)', shadow: true },
+    red: { title: '#8e0e22', wish: '#b0122f', small: '#6d1020', pill: 'rgba(142,14,34,.9)', pillText: '#fff3d6', wm: 'rgba(110,16,32,.85)' },
+    pink: { title: '#a3123d', wish: '#d23c63', small: '#7e2b42', pill: '#c2185b', pillText: '#fff', wm: 'rgba(140,30,60,.85)' },
+    violet: { title: '#5a3ea6', wish: '#d6457a', small: '#4a4170', pill: '#7c5cd6', pillText: '#fff', wm: 'rgba(80,60,140,.85)' },
+    brown: { title: '#6b3f1f', wish: '#a2471f', small: '#5a4632', pill: '#8a5a2b', pillText: '#fff8ec', wm: 'rgba(100,70,40,.85)' },
+    gold: { title: '#7a5a1e', wish: '#a23a2a', small: '#5e4a2a', pill: '#8b6a26', pillText: '#fff8ec', wm: 'rgba(110,80,30,.85)' },
+    green: { title: '#fff3d6', wish: '#f6d77a', small: 'rgba(255,243,214,.9)', pill: 'rgba(10,30,20,.55)', pillText: '#fff3d6', wm: 'rgba(255,248,231,.85)', shadow: true }
   };
 
   // occ: các dịp dùng mẫu này ('*' = mọi dịp). glow: phủ quầng sáng giữa (nền sáng có họa tiết chạy qua giữa)
@@ -360,9 +360,13 @@
     }
 
     ctx.textAlign = 'right';
-    ctx.font = T.fontSpec('Quicksand', 26);
+    // Thiệp 1080px hiển thị ~2,4 lần nhỏ hơn: +5px trên canvas ≈ +2px trên màn hình
+    ctx.font = T.fontSpec('Quicksand', 31);
     ctx.fillStyle = p.wm;
-    ctx.fillText('tuka.vn', W - 30, H - 32);
+    ctx.save();
+    if (p.shadow) { ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 1; }
+    ctx.fillText('tuka.vn', W - 30, H - 30);
+    ctx.restore();
   }
 
   // ====== Lưu / gửi + hộp gợi ý ======

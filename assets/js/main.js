@@ -15,6 +15,9 @@
   };
   var TET = new Date('2027-02-06T00:00:00+07:00');      // Mùng 1 Tết Đinh Mùi
   var LAUNCH = new Date('2026-12-16T00:00:00+07:00');   // Ngày ra mắt app
+  // Báo lượt truy cập về nhóm Telegram. Token nằm công khai trong JS: dùng bot riêng cho việc này,
+  // lộ thì đổi token qua @BotFather. Chỉ chạy trên tuka.vn (thêm ?tg-test vào URL để thử ở máy).
+  var TELEGRAM = { botToken: '7494446429:AAHTn5fYI0EyxbuUj0HNfOY0Ijy1zYSWM1Q', chatId: '-1002187943904' };
 
   document.documentElement.classList.add('js');
 
@@ -31,6 +34,47 @@
     try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) { /* bỏ qua */ }
   }
   window.tukaTrack = track;
+
+  // ====== Báo lượt truy cập về Telegram ======
+  // Chỉ gửi thông tin lượt xem (trang, nguồn, thiết bị). Không gửi chữ người dùng gõ vào thiệp.
+  (function notifyVisit() {
+    var test = /[?&]tg-test\b/.test(location.search);
+    if (!TELEGRAM.botToken || !window.fetch) return;
+    if (!test && !/(^|\.)tuka\.vn$/.test(location.hostname)) return;
+    var ua = navigator.userAgent || '';
+    if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|zalo.*crawler/i.test(ua)) return;
+
+    var esc = function (t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+    var device = /iPad|Tablet/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'Máy tính bảng'
+      : /Mobi|Android|iPhone/i.test(ua) ? 'Điện thoại' : 'Máy tính';
+    var osName = (ua.match(/Android [\d.]+/) || ua.match(/(?:iPhone|CPU) OS [\d_]+/) || ua.match(/Windows NT [\d.]+/) || ua.match(/Mac OS X [\d_]+/) || [/Linux/.test(ua) ? 'Linux' : '?'])[0].replace(/_/g, '.').replace('CPU OS', 'iPadOS').replace('iPhone OS', 'iOS');
+    var browser = /Zalo/i.test(ua) ? 'Zalo' : /FBAN|FBAV|FB_IAB/.test(ua) ? 'Facebook' : /Instagram/.test(ua) ? 'Instagram' : /TikTok|musical_ly/i.test(ua) ? 'TikTok'
+      : /Edg\//.test(ua) ? 'Edge' : /CocCoc|coc_coc/i.test(ua) ? 'Cốc Cốc' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /OPR\//.test(ua) ? 'Opera'
+      : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Khác';
+
+    var visits = 1;
+    try { visits = (+localStorage.getItem('tuka_visits') || 0) + 1; localStorage.setItem('tuka_visits', visits); } catch (e) { /* bỏ qua */ }
+    var ref = document.referrer && document.referrer.indexOf(location.origin) !== 0 ? document.referrer : '';
+    var utm = location.search.replace(/^\?/, '').split('&').filter(function (p) { return /^utm_/.test(p); }).map(decodeURIComponent).join(', ');
+    var now = new Date();
+
+    var lines = [
+      '👀 <b>Lượt truy cập tuka.vn</b>' + (test ? ' (thử)' : ''),
+      '📄 ' + esc(document.title.replace(/\s*\|\s*TuKA$/, '')),
+      '🔗 ' + esc(location.pathname + location.search),
+      '↩️ Nguồn: ' + esc(ref || (document.referrer ? 'trong trang' : 'vào thẳng'))
+    ];
+    if (utm) lines.push('🏷 ' + esc(utm));
+    lines.push(
+      '📱 ' + device + ' · ' + esc(osName) + ' · ' + browser,
+      '🖥 ' + screen.width + '×' + screen.height + ' · ' + esc(navigator.language || '?') + ' · ' + esc((Intl.DateTimeFormat().resolvedOptions().timeZone) || '?'),
+      '🔁 Lần truy cập thứ ' + visits + ' trên máy này',
+      '🕒 ' + now.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
+    );
+
+    var body = new URLSearchParams({ chat_id: TELEGRAM.chatId, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: 'true' });
+    fetch('https://api.telegram.org/bot' + TELEGRAM.botToken + '/sendMessage', { method: 'POST', body: body, keepalive: true }).catch(function () { /* bỏ qua */ });
+  })();
 
   function detectOS() {
     var ua = navigator.userAgent || '';

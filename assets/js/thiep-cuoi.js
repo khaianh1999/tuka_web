@@ -269,9 +269,9 @@
     L.items.forEach(function (it) { it.fn(y); y += it.h + it.gap; });
 
     ctx.textAlign = 'right';
-    ctx.font = T.fontSpec('Quicksand', 24);
+    ctx.font = T.fontSpec('Quicksand', 29);
     ctx.fillStyle = p.soft;
-    ctx.globalAlpha = .7;
+    ctx.globalAlpha = .92;
     ctx.fillText('tuka.vn', W - 34, H - 30);
     ctx.globalAlpha = 1;
   }

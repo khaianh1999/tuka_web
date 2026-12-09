@@ -30,8 +30,9 @@ website/
 
 | Cần đổi | Sửa ở |
 |---|---|
-| GA4 Measurement ID | Thay `G-XXXXXXXXXX` trong mọi `*.html` (lệnh trong README) |
+| GA4 Measurement ID | `G-HSEJW8QNEJ` trong mọi `*.html` |
 | Link Google Play / App Store | `STORE_LINKS` đầu `assets/js/main.js` |
+| Bot Telegram báo lượt truy cập | `TELEGRAM` trong `assets/js/main.js` (chỉ chạy trên tuka.vn; `?tg-test` để thử) |
 | Ngày Tết, ngày ra mắt | `TET`, `LAUNCH` trong `assets/js/main.js` |
 | Domain | Custom domain trên GitHub Pages + mọi `https://tuka.vn` (canonical, og, schema, sitemap, robots) |
 | Màu, font | `:root` trong `assets/css/style.css` |
