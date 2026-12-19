@@ -69,6 +69,48 @@
     <image:image><image:loc>https://tuka.vn/assets/images/blog/tet-2027-vao-ngay-nao.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://tuka.vn/blog/loi-chuc-giang-sinh-hay-y-nghia.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/loi-chuc-giang-sinh-hay-y-nghia.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tuka.vn/blog/mau-thiep-giang-sinh-dep.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/mau-thiep-giang-sinh-dep.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tuka.vn/blog/qua-giang-sinh-y-nghia.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/qua-giang-sinh-y-nghia.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tuka.vn/blog/cung-ong-cong-ong-tao-2027.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/cung-ong-cong-ong-tao-2027.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tuka.vn/blog/mam-ngu-qua-ngay-tet.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/mam-ngu-qua-ngay-tet.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://tuka.vn/blog/li-xi-tet-2027.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/li-xi-tet-2027.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://tuka.vn/chinh-sach-bao-mat.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>

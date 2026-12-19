@@ -75,6 +75,12 @@ Section sáng thêm class `on-light` (em màu đỏ), section tối thêm class 
 | `/blog/loi-chuc-tet-2027-hay-y-nghia.html` | lời chúc Tết 2027 | chúc Tết bố mẹ, đồng nghiệp, người yêu |
 | `/blog/video-tong-ket-nam-gia-dinh.html` | video tổng kết năm | recap năm, video tất niên công ty |
 | `/blog/tet-2027-vao-ngay-nao.html` | Tết 2027 vào ngày nào | đếm ngược Tết, giao thừa 2027 |
+| `/blog/loi-chuc-giang-sinh-hay-y-nghia.html` | lời chúc Giáng sinh hay | lời chúc Noel cho người yêu, gia đình, đồng nghiệp, câu chúc tiếng Anh |
+| `/blog/mau-thiep-giang-sinh-dep.html` | mẫu thiệp Giáng sinh đẹp | thiệp Noel 2026, viết gì trong thiệp Giáng sinh |
+| `/blog/qua-giang-sinh-y-nghia.html` | quà Giáng sinh ý nghĩa | quà Noel cho người yêu, bố mẹ, đồng nghiệp, quà tự làm |
+| `/blog/cung-ong-cong-ong-tao-2027.html` | cúng ông Công ông Táo 2027 | 23 tháng Chạp 2027, mâm cúng ông Táo, thả cá chép |
+| `/blog/mam-ngu-qua-ngay-tet.html` | mâm ngũ quả ngày Tết | ý nghĩa mâm ngũ quả, mâm ngũ quả 3 miền, cách bày |
+| `/blog/li-xi-tet-2027.html` | lì xì Tết 2027 | ý nghĩa lì xì, lì xì bao nhiêu, câu chúc khi lì xì |
 
 Bài mới phải chọn cụm từ khóa **chưa có** trong bảng, rồi thêm một dòng vào bảng.
 

@@ -93,6 +93,8 @@
       a.href = url;
       a.target = '_blank';
       a.rel = 'noopener';
+      var sm = a.querySelector('small');
+      if (sm) sm.textContent = 'Tải miễn phí trên';
     } else {
       var small = a.querySelector('small');
       if (small) small.textContent = launched ? 'Sắp có trên' : 'Ra mắt 16/12 trên';
