@@ -227,7 +227,7 @@
         $('#sheet-title').textContent = o.title;
         $('#sheet-hint').textContent = o.hint;
         $('#sheet-img').src = o.img;
-        $('.sheet-later', sheet).textContent = o.later || 'Để sau, tạo thiệp khác';
+        $('.sheet-later', sheet).textContent = o.later || (document.documentElement.lang === 'en' ? 'Later, make another card' : 'Để sau, tạo thiệp khác');
         sheet.setAttribute('data-mode', o.mode);
         document.documentElement.classList.add('sheet-open');
         if (sheet.showModal) { if (!sheet.open) sheet.showModal(); } else sheet.setAttribute('open', '');

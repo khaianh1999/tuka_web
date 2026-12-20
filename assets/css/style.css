@@ -814,3 +814,12 @@ html.sheet-open { overflow: hidden; }
   .occ-bar button, .occ-wed { min-height: 38px; padding: 7px 14px; font-size: 14px; }
 }
 .m-tabs button[hidden] { display: none; }
+
+/* ---------- Chuyển ngôn ngữ (mục cuối .nav-links) ---------- */
+.nav-links .nav-lang a { font-size: 13px; font-weight: 700; letter-spacing: .06em; border: 1px solid var(--line-dark); padding: 6px 12px; margin-left: 4px; }
+.nav-lang .nl-full { display: none; }
+@media (max-width: 1000px) {
+  .nav-links .nav-lang a { justify-content: center; gap: .3em; font-size: 16px; letter-spacing: 0; margin: 10px 0 0; padding: 12px; border-radius: 999px; }
+  .nav-links .nav-lang a::after { content: none; }
+  .nav-lang .nl-full { display: inline; font-weight: 500; }
+}

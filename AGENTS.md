@@ -13,7 +13,8 @@ website/
 ├── tao-thiep.html           # Công cụ tạo thiệp online theo dịp lễ (canvas, chạy hoàn toàn trên trình duyệt)
 ├── thiep-cuoi.html          # Công cụ tạo thiệp cưới online (tự đổi âm lịch, tên từng khách mời)
 ├── chinh-sach-bao-mat.html  # Chính sách bảo mật (dùng cho Google Play / App Store)
-├── 404.html                 # noindex, bắn event page_not_found
+├── 404.html                 # noindex, bắn event page_not_found (có dòng tiếng Anh)
+├── en/                      # Bản tiếng Anh: cùng cấu trúc, hreflang vi-VN/en/x-default (xem mục "Bản tiếng Anh")
 ├── assets/
 │   ├── css/style.css        # CSS dùng chung toàn site (token màu ở :root)
 │   ├── js/main.js           # Link Store, đếm ngược Tết, menu, sự kiện GA4
@@ -83,6 +84,35 @@ Section sáng thêm class `on-light` (em màu đỏ), section tối thêm class 
 | `/blog/li-xi-tet-2027.html` | lì xì Tết 2027 | ý nghĩa lì xì, lì xì bao nhiêu, câu chúc khi lì xì |
 
 Bài mới phải chọn cụm từ khóa **chưa có** trong bảng, rồi thêm một dòng vào bảng.
+
+## Bản tiếng Anh (`/en/`)
+
+- Mỗi trang tiếng Việt có một bản tiếng Anh dưới `en/` (bảng ánh xạ bên dưới). Sửa/thêm trang Việt thì sửa/thêm bản Anh tương ứng.
+- Mỗi cặp trang khai báo đủ 3 thẻ `<link rel="alternate" hreflang>`: `vi-VN` (bản Việt), `en` (bản Anh), `x-default` (bản Việt); canonical luôn trỏ về chính nó. `og:locale` + `og:locale:alternate` (vi_VN / en_US). `sitemap.xml` có `xhtml:link` cho cả hai bản.
+- Nút đổi ngôn ngữ: `<li class="nav-lang">` cuối `.nav-links`, trỏ tới bản còn lại của đúng trang đó (`data-cta="lang_en"` / `lang_vi`).
+- JS tự đổi chữ giao diện khi `<html lang="en">` (main.js, thiep-core.js, tao-thiep.js: `OCCASIONS_EN`/`NAMES_EN`, thiep-cuoi.js: ngày tháng tiếng Anh, âm lịch "Year of the Goat"). Thêm mẫu/dịp mới thì thêm tên tiếng Anh vào `NAMES_EN`/`OCCASIONS_EN`.
+- Giữ nguyên id, class, `data-*`, id section (`#tinh-nang`, `#tai-app`…) như bản Việt. Đường dẫn tương đối (`../assets/` từ `en/`, `../../assets/` từ `en/blog/`).
+- Cover bài tiếng Anh: `assets/images/blog/en/{slug}.jpg`; ảnh chia sẻ trang chủ Anh: `assets/images/og-image-en.jpg`.
+
+| Bản Việt | Bản Anh | Từ khóa chính (EN) |
+|---|---|---|
+| `/` | `/en/` | Tet video maker app |
+| `/tao-thiep.html` | `/en/greeting-card-maker.html` | Lunar New Year card maker |
+| `/thiep-cuoi.html` | `/en/wedding-invitation-maker.html` | wedding invitation maker online free |
+| `/chinh-sach-bao-mat.html` | `/en/privacy-policy.html` | — |
+| `/blog/` | `/en/blog/` | Vietnamese Tet guide |
+| `/blog/cach-lam-video-tet-tu-anh.html` | `/en/blog/how-to-make-a-tet-video-from-photos.html` | how to make a Tet video |
+| `/blog/cau-doi-tet-hay-y-nghia.html` | `/en/blog/vietnamese-tet-couplets.html` | Vietnamese Tet couplets |
+| `/blog/cung-ong-cong-ong-tao-2027.html` | `/en/blog/kitchen-gods-day-2027.html` | Kitchen Gods Day 2027 |
+| `/blog/li-xi-tet-2027.html` | `/en/blog/lucky-money-tet-2027.html` | lucky money Tet 2027 |
+| `/blog/loi-chuc-giang-sinh-hay-y-nghia.html` | `/en/blog/christmas-wishes-and-messages.html` | Christmas wishes and messages |
+| `/blog/loi-chuc-tet-2027-hay-y-nghia.html` | `/en/blog/vietnamese-new-year-wishes-2027.html` | Vietnamese New Year wishes 2027 |
+| `/blog/mam-ngu-qua-ngay-tet.html` | `/en/blog/five-fruit-tray-tet.html` | five-fruit tray Tet |
+| `/blog/mau-thiep-chuc-tet-2027.html` | `/en/blog/tet-2027-greeting-card-ideas.html` | Tet greeting card ideas |
+| `/blog/mau-thiep-giang-sinh-dep.html` | `/en/blog/christmas-card-ideas.html` | Christmas card ideas |
+| `/blog/qua-giang-sinh-y-nghia.html` | `/en/blog/christmas-gift-ideas.html` | Christmas gift ideas |
+| `/blog/tet-2027-vao-ngay-nao.html` | `/en/blog/when-is-tet-2027.html` | when is Tet 2027 |
+| `/blog/video-tong-ket-nam-gia-dinh.html` | `/en/blog/family-year-in-review-video.html` | family year in review video |
 
 ## Trang tạo thiệp online
 

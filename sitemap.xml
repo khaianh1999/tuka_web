@@ -1,119 +1,337 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tuka.vn/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/og-image.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/og-image-en.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/"/>
   </url>
   <url>
     <loc>https://tuka.vn/tao-thiep.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/thiep/do-son.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/tao-thiep.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/greeting-card-maker.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/tao-thiep.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/greeting-card-maker.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/thiep/do-son.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/tao-thiep.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/greeting-card-maker.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/tao-thiep.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/thiep-cuoi.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/thiep-cuoi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/wedding-invitation-maker.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/thiep-cuoi.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/wedding-invitation-maker.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/thiep-cuoi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/wedding-invitation-maker.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/thiep-cuoi.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/cach-lam-video-tet-tu-anh.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/cach-lam-video-tet-tu-anh.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/cach-lam-video-tet-tu-anh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/how-to-make-a-tet-video-from-photos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/cach-lam-video-tet-tu-anh.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/how-to-make-a-tet-video-from-photos.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/how-to-make-a-tet-video-from-photos.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/cach-lam-video-tet-tu-anh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/how-to-make-a-tet-video-from-photos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/cach-lam-video-tet-tu-anh.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/mau-thiep-chuc-tet-2027.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/mau-thiep-chuc-tet-2027.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/mau-thiep-chuc-tet-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/tet-2027-greeting-card-ideas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/mau-thiep-chuc-tet-2027.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/tet-2027-greeting-card-ideas.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/tet-2027-greeting-card-ideas.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/mau-thiep-chuc-tet-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/tet-2027-greeting-card-ideas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/mau-thiep-chuc-tet-2027.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/cau-doi-tet-hay-y-nghia.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/cau-doi-tet-hay-y-nghia.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/cau-doi-tet-hay-y-nghia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/vietnamese-tet-couplets.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/cau-doi-tet-hay-y-nghia.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/vietnamese-tet-couplets.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/vietnamese-tet-couplets.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/cau-doi-tet-hay-y-nghia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/vietnamese-tet-couplets.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/cau-doi-tet-hay-y-nghia.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/loi-chuc-tet-2027-hay-y-nghia.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/loi-chuc-tet-2027-hay-y-nghia.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/loi-chuc-tet-2027-hay-y-nghia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/vietnamese-new-year-wishes-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/loi-chuc-tet-2027-hay-y-nghia.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/vietnamese-new-year-wishes-2027.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/vietnamese-new-year-wishes-2027.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/loi-chuc-tet-2027-hay-y-nghia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/vietnamese-new-year-wishes-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/loi-chuc-tet-2027-hay-y-nghia.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/video-tong-ket-nam-gia-dinh.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/video-tong-ket-nam-gia-dinh.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/video-tong-ket-nam-gia-dinh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/family-year-in-review-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/video-tong-ket-nam-gia-dinh.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/family-year-in-review-video.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/family-year-in-review-video.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/video-tong-ket-nam-gia-dinh.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/family-year-in-review-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/video-tong-ket-nam-gia-dinh.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/tet-2027-vao-ngay-nao.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/tet-2027-vao-ngay-nao.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/tet-2027-vao-ngay-nao.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/when-is-tet-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/tet-2027-vao-ngay-nao.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/when-is-tet-2027.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/when-is-tet-2027.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/tet-2027-vao-ngay-nao.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/when-is-tet-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/tet-2027-vao-ngay-nao.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/loi-chuc-giang-sinh-hay-y-nghia.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/loi-chuc-giang-sinh-hay-y-nghia.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/loi-chuc-giang-sinh-hay-y-nghia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/christmas-wishes-and-messages.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/loi-chuc-giang-sinh-hay-y-nghia.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/christmas-wishes-and-messages.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/christmas-wishes-and-messages.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/loi-chuc-giang-sinh-hay-y-nghia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/christmas-wishes-and-messages.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/loi-chuc-giang-sinh-hay-y-nghia.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/mau-thiep-giang-sinh-dep.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/mau-thiep-giang-sinh-dep.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/mau-thiep-giang-sinh-dep.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/christmas-card-ideas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/mau-thiep-giang-sinh-dep.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/christmas-card-ideas.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/christmas-card-ideas.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/mau-thiep-giang-sinh-dep.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/christmas-card-ideas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/mau-thiep-giang-sinh-dep.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/qua-giang-sinh-y-nghia.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/qua-giang-sinh-y-nghia.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/qua-giang-sinh-y-nghia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/christmas-gift-ideas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/qua-giang-sinh-y-nghia.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/christmas-gift-ideas.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/christmas-gift-ideas.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/qua-giang-sinh-y-nghia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/christmas-gift-ideas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/qua-giang-sinh-y-nghia.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/cung-ong-cong-ong-tao-2027.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/cung-ong-cong-ong-tao-2027.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/cung-ong-cong-ong-tao-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/kitchen-gods-day-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/cung-ong-cong-ong-tao-2027.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/kitchen-gods-day-2027.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/kitchen-gods-day-2027.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/cung-ong-cong-ong-tao-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/kitchen-gods-day-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/cung-ong-cong-ong-tao-2027.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/mam-ngu-qua-ngay-tet.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/mam-ngu-qua-ngay-tet.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/mam-ngu-qua-ngay-tet.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/five-fruit-tray-tet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/mam-ngu-qua-ngay-tet.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/five-fruit-tray-tet.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/five-fruit-tray-tet.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/mam-ngu-qua-ngay-tet.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/five-fruit-tray-tet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/mam-ngu-qua-ngay-tet.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/blog/li-xi-tet-2027.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://tuka.vn/assets/images/blog/li-xi-tet-2027.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/li-xi-tet-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/lucky-money-tet-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/li-xi-tet-2027.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/blog/lucky-money-tet-2027.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://tuka.vn/assets/images/blog/en/lucky-money-tet-2027.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/blog/li-xi-tet-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/blog/lucky-money-tet-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/blog/li-xi-tet-2027.html"/>
   </url>
   <url>
     <loc>https://tuka.vn/chinh-sach-bao-mat.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/chinh-sach-bao-mat.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/privacy-policy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/chinh-sach-bao-mat.html"/>
+  </url>
+  <url>
+    <loc>https://tuka.vn/en/privacy-policy.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://tuka.vn/chinh-sach-bao-mat.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tuka.vn/en/privacy-policy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tuka.vn/chinh-sach-bao-mat.html"/>
   </url>
 </urlset>

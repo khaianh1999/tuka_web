@@ -8,7 +8,10 @@
   var T = window.TukaCard;
   if (!T) return;
   var $ = T.$, $$ = T.$$, W = T.W, H = T.H;
-  var IMG = 'assets/images/';
+  // Gốc site suy từ đường dẫn script (chạy được ở / và /en/)
+  var SC = $('script[src*="assets/js/"]');
+  var IMG = (SC ? SC.getAttribute('src').split('assets/js/')[0] : '') + 'assets/images/';
+  var EN = document.documentElement.lang === 'en';
 
   var LIGHT = function (head, names, amp, text, soft, line) { return { head: head, names: names, amp: amp, text: text, soft: soft, line: line }; };
   var TEMPLATES = [
@@ -23,6 +26,11 @@
     { id: 'cuoi-oai-huong', name: 'Oải hương', top: 300, maxW: 740, pal: LIGHT('#7a62a8', '#4d3577', '#9b7fc7', '#433a52', '#665c78', '#b9a6d6') },
     { id: 'cuoi-dem-sao', name: 'Đêm sao', top: 300, bottom: 1180, maxW: 680, pal: LIGHT('#e9c66b', '#fff3d6', '#e9c66b', '#f1ece0', 'rgba(241,236,224,.78)', '#d9ac45'), shadow: true }
   ];
+  var NAMES_EN = {
+    'cuoi-song-hy': 'Red double happiness', 'cuoi-mau-don': 'Pink peony', 'cuoi-navy-vang': 'Navy & gold', 'cuoi-la-xanh': 'Greenery', 'cuoi-hy-kem': 'Cream double happiness',
+    'cuoi-do-ruou': 'Burgundy', 'cuoi-kem-vang': 'Cream & gold', 'cuoi-vom-cong': 'Floral arch', 'cuoi-oai-huong': 'Lavender', 'cuoi-dem-sao': 'Starry night'
+  };
+  if (EN) TEMPLATES.forEach(function (t) { if (NAMES_EN[t.id]) t.name = NAMES_EN[t.id]; });
   var NAME_SIZE = { 'Great Vibes': 150, 'Dancing Script': 120, 'Playfair Display': 100 };
 
   var canvas = $('#card'), form = $('#maker-form');
@@ -92,12 +100,20 @@
   var CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
   var CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
   var THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+  var CHI_EN = ['Rat', 'Ox', 'Tiger', 'Cat', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'];
+  var DAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function ord(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   window.tukaLunar = solar2lunar; // tiện kiểm tra trong console
 
   function dateParts(v) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
     if (!m) return null;
     var y = +m[1], mo = +m[2], d = +m[3], dt = new Date(y, mo - 1, d), l = solar2lunar(d, mo, y);
+    if (EN) return {
+      d: d, m: mo, y: y, thu: DAY_EN[dt.getDay()], mon: MON_EN[mo - 1],
+      lunar: 'Lunar date: ' + ord(l.d) + ' day, ' + (l.leap ? 'leap ' : '') + ord(l.m) + ' month, Year of the ' + CHI_EN[(l.y + 8) % 12]
+    };
     return {
       d: d, m: mo, y: y, thu: THU[dt.getDay()],
       lunar: 'Tức ngày ' + l.d + ' tháng ' + l.m + (l.leap ? ' nhuận' : '') + ' năm ' + CAN[(l.y + 6) % 10] + ' ' + CHI[(l.y + 8) % 12]
@@ -110,7 +126,7 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'tpl';
     b.setAttribute('data-tpl', t.id);
-    b.setAttribute('aria-label', 'Mẫu ' + t.name);
+    b.setAttribute('aria-label', (EN ? 'Template ' : 'Mẫu ') + t.name);
     b.innerHTML = '<img src="' + bgSrc(t) + '" alt="" width="120" height="150" decoding="async"><span>' + t.name + '</span>';
     grid.appendChild(b);
   });
@@ -134,7 +150,7 @@
   form.addEventListener('input', onChange);
   form.addEventListener('change', onChange);
 
-  var store = T.draft('tuka_wedding_v1'), saveT;
+  var store = T.draft(EN ? 'tuka_wedding_en_v1' : 'tuka_wedding_v1'), saveT;
   function onChange() {
     T.syncChips(form);
     var dp = dateParts(f.date.value);
@@ -162,7 +178,7 @@
       [T.fontSpec(state.font, 100, state.font === 'Playfair Display' ? 400 : null, state.font === 'Playfair Display'), (f.groom.value + f.bride.value + '&') || 'A'],
       [T.fontSpec('Playfair Display', 100), '0123456789' + f.venue.value],
       [T.fontSpec('Charm', 40), all || 'A'],
-      [T.fontSpec('Quicksand', 30), (all + 'THỨ BẢY CHỦ NHẬT THÁNG').toUpperCase()],
+      [T.fontSpec('Quicksand', 30), (all + (EN ? 'SATURDAY SUNDAY DECEMBER' : 'THỨ BẢY CHỦ NHẬT THÁNG')).toUpperCase()],
       [T.fontSpec('Quicksand', 30, 500), all || 'A']
     ];
     Promise.all([T.loadImage(bgSrc(t)), T.ensureFonts(fonts)]).then(function (r) {
@@ -171,6 +187,8 @@
       canvas.parentNode.classList.add('ready');
     });
   }
+
+  function time12(t) { var p = t.split(':'), h = +p[0]; return ((h + 11) % 12 + 1) + ':' + p[1] + (h < 12 ? ' AM' : ' PM'); }
 
   function orn(y, color, w) {
     ctx.save();
@@ -193,7 +211,7 @@
     var head = f.head.value.trim().toUpperCase(), dp = dateParts(f.date.value), time = f.time.value;
     var venue = f.venue.value.trim(), addr = f.addr.value.trim(), msg = f.msg.value.trim();
     var guest = f.guest.value.trim();
-    if (guest && !/^(kính mời|trân trọng kính mời|mời)\b/i.test(guest)) guest = 'Kính mời: ' + guest;
+    if (guest && !/^(kính mời|trân trọng kính mời|mời|dear|to)\b/i.test(guest)) guest = (EN ? 'Dear ' : 'Kính mời: ') + guest;
 
     // Dựng các khối với hệ số co s; giảm s tới khi vừa vùng chữ
     function build(s) {
@@ -225,7 +243,7 @@
           ctx.font = T.fontSpec('Playfair Display', ds); ctx.fillStyle = p.names; ctx.fillText(String(dp.d), W / 2, cy + ds * .04);
           ctx.font = T.fontSpec('Quicksand', Math.round(28 * s)); ctx.fillStyle = p.text;
           T.spacedText(ctx, dp.thu.toUpperCase(), W / 2 - off, cy, 4 * s);
-          T.spacedText(ctx, 'THÁNG ' + dp.m, W / 2 + off, cy, 4 * s);
+          T.spacedText(ctx, EN ? dp.mon.toUpperCase() : 'THÁNG ' + dp.m, W / 2 + off, cy, 4 * s);
           ctx.strokeStyle = p.line; ctx.lineWidth = 2;
           [-1, 1].forEach(function (side) {
             var x = W / 2 + side * off;
@@ -234,7 +252,7 @@
         });
         add(36 * s, 22, function (y) { ctx.font = T.fontSpec('Quicksand', Math.round(30 * s)); ctx.fillStyle = p.text; T.spacedText(ctx, String(dp.y), W / 2, y + 18 * s, 12 * s); });
       }
-      if (time) add(40 * s, f.lunar.checked && dp ? 4 : 30, function (y) { ctx.font = T.fontSpec('Quicksand', Math.round(32 * s), 600); ctx.fillStyle = p.text; ctx.fillText('Vào lúc ' + time.replace(':', ' giờ ').replace(/ giờ 00$/, ' giờ'), W / 2, y + 20 * s); });
+      if (time) add(40 * s, f.lunar.checked && dp ? 4 : 30, function (y) { ctx.font = T.fontSpec('Quicksand', Math.round(32 * s), 600); ctx.fillStyle = p.text; ctx.fillText(EN ? 'At ' + time12(time) : 'Vào lúc ' + time.replace(':', ' giờ ').replace(/ giờ 00$/, ' giờ'), W / 2, y + 20 * s); });
       if (f.lunar.checked && dp) add(42 * s, 30, function (y) { ctx.font = T.fontSpec('Charm', Math.round(36 * s)); ctx.fillStyle = p.soft; ctx.fillText('(' + dp.lunar + ')', W / 2, y + 21 * s); });
       if (venue) {
         a = T.fit(ctx, venue.toUpperCase(), 'Playfair Display', maxW, 2, Math.round(38 * s), Math.round(28 * s));
@@ -278,7 +296,11 @@
 
   // ====== Lưu / gửi + hộp gợi ý ======
   var sheet = T.setupSheet($('#app-sheet'));
-  var COPY = {
+  var COPY = EN ? {
+    saved: ['Invitation saved', 'Your wedding invitation is ready!', 'Inviting many guests? Change the name in “Guest” and tap Save again to get a personal card for each guest.'],
+    hold: ['Almost done', 'Press and hold to save', 'Press and hold the card image, then choose “Save image”.'],
+    shared: ['Invitation sent', 'Wishing you a lifetime of happiness!', 'Change the guest name and tap Send to invite the next person.']
+  } : {
     saved: ['Đã lưu thiệp cưới', 'Thiệp cưới đã sẵn sàng!', 'Mời nhiều khách? Đổi tên ở ô “Kính mời” rồi bấm Lưu lần nữa để có thiệp riêng cho từng người.'],
     hold: ['Sắp xong rồi', 'Nhấn giữ ảnh để lưu', 'Nhấn giữ vào ảnh thiệp rồi chọn “Lưu ảnh” để lưu vào máy.'],
     shared: ['Đã gửi thiệp', 'Chúc hai bạn trăm năm hạnh phúc!', 'Đổi tên khách mời rồi bấm Gửi để mời người tiếp theo.']
@@ -287,8 +309,8 @@
   T.setupExport({
     canvas: canvas, save: $('#btn-save'), share: $('#btn-share'), kind: 'wedding',
     template: function () { return state.tpl; },
-    fileName: function () { return 'thiep-cuoi-' + (slug(f.groom.value + '-' + f.bride.value) || 'tuka') + (f.guest.value.trim() ? '-' + slug(f.guest.value) : '') + '.jpg'; },
-    shareTitle: 'Thiệp cưới', shareText: 'Thiệp cưới tạo tại tuka.vn',
+    fileName: function () { return (EN ? 'wedding-invitation-' : 'thiep-cuoi-') + (slug(f.groom.value + '-' + f.bride.value) || 'tuka') + (f.guest.value.trim() ? '-' + slug(f.guest.value) : '') + '.jpg'; },
+    shareTitle: EN ? 'Wedding invitation' : 'Thiệp cưới', shareText: EN ? 'Wedding invitation made at tuka.vn' : 'Thiệp cưới tạo tại tuka.vn',
     done: function (mode, url) {
       var c = COPY[mode];
       sheet.open({ mode: mode, kicker: c[0], title: c[1], hint: c[2], img: url, template: state.tpl, kind: 'wedding' });

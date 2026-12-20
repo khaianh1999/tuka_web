@@ -20,6 +20,9 @@
   var TELEGRAM = { botToken: '7494446429:AAHTn5fYI0EyxbuUj0HNfOY0Ijy1zYSWM1Q', chatId: '-1002187943904' };
 
   document.documentElement.classList.add('js');
+  var EN = document.documentElement.lang === 'en';
+  // Chữ giao diện do JS sinh ra: [tiếng Việt, tiếng Anh]
+  var t = function (vi, en) { return EN ? en : vi; };
 
   // Header: trong suốt ở đầu trang, có nền mờ khi đã cuộn xuống
   var header = document.querySelector('.site-header');
@@ -94,10 +97,10 @@
       a.target = '_blank';
       a.rel = 'noopener';
       var sm = a.querySelector('small');
-      if (sm) sm.textContent = 'Tải miễn phí trên';
+      if (sm) sm.textContent = t('Tải miễn phí trên', 'Free on');
     } else {
       var small = a.querySelector('small');
-      if (small) small.textContent = launched ? 'Sắp có trên' : 'Ra mắt 16/12 trên';
+      if (small) small.textContent = launched ? t('Sắp có trên', 'Coming soon on') : t('Ra mắt 16/12 trên', 'Launching Dec 16 on');
     }
     if (store === os) a.classList.add('is-suggested');
     a.addEventListener('click', function () {
@@ -121,9 +124,11 @@
   function tick() {
     if (!cd) return;
     var ms = TET.getTime() - Date.now();
-    if (ms <= 0) { cd.innerHTML = 'Chúc mừng năm mới <b>Đinh Mùi 2027</b>!'; return; }
+    if (ms <= 0) { cd.innerHTML = t('Chúc mừng năm mới <b>Đinh Mùi 2027</b>!', 'Happy Lunar New Year, <b>Year of the Goat 2027</b>!'); return; }
     var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-    cd.innerHTML = 'Còn <b>' + d + '</b> ngày <b>' + h + '</b> giờ <b>' + m + '</b> phút<span class="cd-tail"> nữa là mùng 1 Tết</span>';
+    cd.innerHTML = EN
+      ? '<b>' + d + '</b> days <b>' + h + '</b> hrs <b>' + m + '</b> min<span class="cd-tail"> until Tết</span>'
+      : 'Còn <b>' + d + '</b> ngày <b>' + h + '</b> giờ <b>' + m + '</b> phút<span class="cd-tail"> nữa là mùng 1 Tết</span>';
   }
   if (cd) { tick(); setInterval(tick, 30000); }
   document.querySelectorAll('[data-days-to-tet]').forEach(function (el) {
@@ -175,7 +180,9 @@
   function homeBase() {
     var s = document.querySelector('script[src*="assets/js/main.js"]');
     var b = s ? s.getAttribute('src').split('assets/js/main.js')[0] : '';
-    return b || './';
+    b = b || './';
+    // Trang tiếng Anh: trang chủ là /en/
+    return EN ? b + 'en/' : b;
   }
 
   // ====== Thanh tải app cố định đáy màn hình (chỉ hiện trên điện thoại qua CSS) ======
@@ -186,14 +193,14 @@
     var dock = document.createElement('div');
     dock.className = 'dock';
     dock.setAttribute('role', 'complementary');
-    dock.setAttribute('aria-label', 'Tải app TuKA');
+    dock.setAttribute('aria-label', t('Tải app TuKA', 'Get the TuKA app'));
     var a = document.createElement('a');
     a.className = 'btn btn-gold';
     a.setAttribute('data-placement', 'mobile_dock');
-    if (url && launched) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Tải app'; }
-    else { a.href = onHome ? '#tai-ngay' : homeBase() + '#tai-ngay';a.textContent = launched ? 'Tải app' : 'Nhận app'; }
-    dock.innerHTML = '<span class="d-ic" aria-hidden="true">T</span><span class="d-tx"><b>Video Tết trong 1 phút</b><small>' +
-      (launched ? 'Miễn phí trên ' + (store === 'ios' ? 'App Store' : 'Google Play') : 'Ra mắt 16/12 · miễn phí') + '</small></span>';
+    if (url && launched) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t('Tải app', 'Get app'); }
+    else { a.href = onHome ? '#tai-ngay' : homeBase() + '#tai-ngay';a.textContent = launched ? t('Tải app', 'Get app') : t('Nhận app', 'Get app'); }
+    dock.innerHTML = '<span class="d-ic" aria-hidden="true">T</span><span class="d-tx"><b>' + t('Video Tết trong 1 phút', 'A Tết video in 1 minute') + '</b><small>' +
+      (launched ? t('Miễn phí trên ', 'Free on ') + (store === 'ios' ? 'App Store' : 'Google Play') : t('Ra mắt 16/12 · miễn phí', 'Launching Dec 16 · free')) + '</small></span>';
     dock.appendChild(a);
     a.addEventListener('click', function () {
       track('download_click', { store: store, placement: 'mobile_dock', available: !!(url && launched), device_os: os });

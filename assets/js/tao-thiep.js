@@ -8,7 +8,10 @@
   var T = window.TukaCard;
   if (!T) return;
   var $ = T.$, $$ = T.$$, W = T.W, H = T.H;
-  var IMG = 'assets/images/';
+  // Gốc site suy từ đường dẫn script (chạy được ở / và /en/)
+  var SC = $('script[src*="assets/js/"]');
+  var IMG = (SC ? SC.getAttribute('src').split('assets/js/')[0] : '') + 'assets/images/';
+  var EN = document.documentElement.lang === 'en';
 
   // ====== Dịp lễ: chữ mặc định + gợi ý nhanh ======
   var OCCASIONS = {
@@ -72,6 +75,89 @@
       wishes: ['Chăm ngoan, học giỏi, thật nhiều niềm vui', 'Chúc con một năm học thật nhiều điều mới', 'Bạn bè mới, ước mơ mới', 'Chúc thầy cô một năm học thành công'],
       tos: ['Con yêu', 'Bé yêu', 'Thầy Cô', 'Cả lớp']
     }
+  };
+
+  // Bản tiếng Anh (trang /en/greeting-card-maker.html)
+  var OCCASIONS_EN = {
+    tet: {
+      title: 'Happy Lunar New Year', wish: 'Wishing you peace and prosperity', tag: 'Year of the Goat 2027',
+      titles: ['Happy Lunar New Year', 'Happy Tết', 'Chúc Mừng Năm Mới', 'Peace & Prosperity', 'Year of the Goat'],
+      wishes: ['Wishing you peace and prosperity', 'Good health and every wish come true', 'May fortune flow your way', 'A peaceful year and a warm home', 'Love and good health to you, Mom and Dad']
+    },
+    noel: {
+      title: 'Merry Christmas', wish: 'Peace and joy this Christmas', tag: 'Christmas 2026',
+      titles: ['Merry Christmas', 'Happy Holidays', 'Season’s Greetings', 'Giáng Sinh An Lành'],
+      wishes: ['Peace and joy this Christmas', 'A warm Christmas with the people you love', 'Wishing you a season full of happiness', 'All the best for the year ahead']
+    },
+    valentine: {
+      title: 'Happy Valentine', wish: 'Thank you for always being there', tag: 'Valentine’s Day 14.02',
+      titles: ['Happy Valentine', 'Be My Valentine', 'Forever Together', 'I Love You'],
+      wishes: ['Thank you for always being there', 'Here’s to many more seasons of love', 'Every day with you feels like Valentine’s', 'Love you more each day']
+    },
+    p83: {
+      title: 'Happy Women’s Day', wish: 'Stay beautiful, happy and full of energy', tag: 'Women’s Day 8.3',
+      titles: ['Happy Women’s Day', 'To My Dear Mom', 'For Amazing Women', 'Mừng Ngày 8/3'],
+      wishes: ['Stay beautiful, happy and full of energy', 'Thank you, Mom, for all your love', 'May you always bloom like flowers', 'A day full of flowers and joy']
+    },
+    p2010: {
+      title: 'Happy 20/10', wish: 'Wishing you beauty, happiness and success', tag: 'Vietnamese Women’s Day 20.10',
+      titles: ['Happy 20/10', 'To a Wonderful Woman', 'To My Dear Mom', 'Mừng Ngày 20/10'],
+      wishes: ['Wishing you beauty, happiness and success', 'Thank you, Mom, for holding our family together', 'Forever young, forever radiant', 'A day full of flowers and love']
+    },
+    p2011: {
+      title: 'Thank You, Teacher', wish: 'Wishing you good health, happiness and endless passion', tag: 'Vietnamese Teachers’ Day 20.11',
+      titles: ['Thank You, Teacher', 'Happy Teachers’ Day', 'With Gratitude', 'Tri Ân Thầy Cô'],
+      wishes: ['Wishing you good health, happiness and endless passion', 'Thank you for guiding us', 'May every wish of yours come true', 'We’ll always remember your lessons']
+    },
+    sinhnhat: {
+      title: 'Happy Birthday', wish: 'Lots of joy and good health in the year ahead', tag: 'Happy Birthday',
+      titles: ['Happy Birthday', 'Make a Wish', 'Cheers to You', 'Chúc Mừng Sinh Nhật'],
+      wishes: ['Lots of joy and good health in the year ahead', 'May all your wishes come true', 'Keep smiling and stay happy', 'A peaceful, successful new year of life']
+    },
+    totnghiep: {
+      title: 'Congratulations', wish: 'New dreams, new journeys, new success', tag: 'Class of 2027',
+      titles: ['Congratulations', 'Happy Graduation', 'Proud of You', 'A New Journey'],
+      wishes: ['New dreams, new journeys, new success', 'So proud of you today and always', 'Go confidently on the path you chose', 'These wonderful years will stay in our hearts']
+    },
+    trungthu: {
+      title: 'Happy Mid-Autumn', wish: 'A full moon and a full home, together', tag: 'Mid-Autumn Festival',
+      titles: ['Happy Mid-Autumn', 'Mid-Autumn Reunion', 'Full Moon Wishes', 'Trung Thu Vui Vẻ'],
+      wishes: ['A full moon and a full home, together', 'A joyful moon festival, little one', 'A warm Mid-Autumn with family', 'Bright moon, happy heart']
+    },
+    khaigiang: {
+      title: 'Back To School', wish: 'Study well, play well, have lots of fun', tag: 'New school year',
+      titles: ['Back To School', 'First Day of School', 'Hello New School Year', 'Chào Năm Học Mới'],
+      wishes: ['Study well, play well, have lots of fun', 'A school year full of new discoveries', 'New friends, new dreams', 'Wishing teachers a great school year']
+    }
+  };
+  var TOS_EN = {
+    tet: ['Mom and Dad', 'Grandma and Grandpa', 'My teacher', 'Our family'],
+    noel: ['My best friend', 'My love', 'Our family', 'My colleagues'],
+    valentine: ['My love', 'My darling', 'My wife', 'My husband'],
+    p83: ['Mom', 'My wife', 'My colleagues', 'My teacher'],
+    p2010: ['Mom', 'My wife', 'Grandma', 'My colleagues'],
+    p2011: ['My teacher', 'Our homeroom teacher', 'My kindergarten teacher', 'Dear teachers'],
+    sinhnhat: ['My best friend', 'Mom', 'Dad', 'My sweetheart', 'My love'],
+    totnghiep: ['My best friend', 'My son', 'My daughter', 'My brother'],
+    trungthu: ['Our family', 'My little one', 'Grandma and Grandpa', 'My best friend'],
+    khaigiang: ['My son', 'My daughter', 'Dear teachers', 'Our class']
+  };
+  if (EN) Object.keys(OCCASIONS_EN).forEach(function (k) {
+    var o = OCCASIONS_EN[k]; o.tos = TOS_EN[k]; o.cd = OCCASIONS[k].cd; OCCASIONS[k] = o;
+  });
+  var NAMES_EN = {
+    'do-son': 'Vermilion', 'sv-do-hoa-van': 'Golden clouds', 'tet-mai-vang': 'Yellow apricot', 'sv-mai-dao': 'Apricot & peach', 'dao-hong': 'Peach blossom',
+    'tet-li-xi': 'Red envelope', 'phao-hoa': 'Fireworks', 'sv-tet-phao-xuan': 'Spring firecrackers', 'sv-tet-den-long': 'Spring lanterns', 'sv-tet-ngoc-bich': 'Jade',
+    'sv-tet-trong-dong': 'Bronze drum', 'den-long': 'Night lanterns', 'tet-giay-do': 'Red calligraphy',
+    'sv-noel-do': 'Christmas red', 'gs-cay-thong': 'Christmas tree', 'gs-tuyet': 'Snowflakes', 'sv-noel-thong-xanh': 'Evergreen', 'sv-noel-tuyet-dem': 'Snowy night',
+    'sv-noel-ruy-bang': 'Red ribbon', 'sv-noel-chuong-vang': 'Golden bells',
+    'sv-trai-tim': 'Hearts', 'val-hoa-hong': 'Roses', 'val-trai-tim': 'Red hearts',
+    'sv-tulip': 'Pastel tulips', 'p83-tulip': 'Tulips', 'p83-no-hong': 'Pink bow', 'p2010-hoa-hong': 'Red roses', 'p2010-lavender': 'Lavender', 'sv-hong-kem': 'Cream roses',
+    'sv-sach-hoa': 'Books & flowers', 'ng-hoa-cuc': 'Daisies', 'ng-bang-den': 'Chalkboard',
+    'sv-bong-bay': 'Balloons', 'sn-banh-kem': 'Birthday cake', 'sn-confetti': 'Confetti',
+    'sv-nguyet-que': 'Laurel', 'tn-mu-tot-nghiep': 'Graduation cap', 'tn-phuong-do': 'Flame tree',
+    'sv-trang-thu': 'Autumn moon', 'tt-trang-ram': 'Full moon', 'tt-den-ong-sao': 'Star lantern',
+    'kg-bong-bay': 'Blue balloons', 'kg-but-chi': 'Pencils', 'sv-sao-dem': 'Starry night', 'sv-kem-vang': 'Cream & gold'
   };
 
   // Bảng màu chữ: dark (nền tối, mặc định) và các bảng cho nền sáng
@@ -143,6 +229,8 @@
     { id: 'sv-kem-vang', name: 'Kem viền vàng', occ: ['*'], svg: true, pal: 'red' }
   ];
 
+  if (EN) TEMPLATES.forEach(function (t) { if (NAMES_EN[t.id]) t.name = NAMES_EN[t.id]; });
+
   var canvas = $('#card'), form = $('#maker-form');
   if (!canvas || !form || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
@@ -167,7 +255,7 @@
       b.className = 'tpl' + (t.vip ? ' is-vip' : '');
       b.setAttribute('data-tpl', t.id);
       b.setAttribute('aria-pressed', t.id === state.tpl ? 'true' : 'false');
-      b.setAttribute('aria-label', (t.vip ? 'Mẫu VIP trong app: ' : 'Mẫu ') + t.name);
+      b.setAttribute('aria-label', (EN ? (t.vip ? 'VIP template in the app: ' : 'Template ') : (t.vip ? 'Mẫu VIP trong app: ' : 'Mẫu ')) + t.name);
       b.innerHTML = '<img src="' + (t.thumb ? IMG + t.thumb : bgSrc(t)) + '" alt="" width="120" height="150"' + (t.vip ? ' loading="lazy"' : '') + ' decoding="async">' +
         '<span>' + t.name + '</span>' + (t.vip ? '<i class="tag vip">VIP</i>' : '');
       grid.appendChild(b);
@@ -179,7 +267,9 @@
     var t = findTpl(b.getAttribute('data-tpl'));
     if (t.vip) {
       T.track('card_vip_click', { template: t.id });
-      sheet.open({ mode: 'vip', kicker: 'Mẫu VIP', title: 'Mẫu “' + t.name + '” có trong app', hint: 'Mẫu này và nhiều mẫu thiệp cao cấp khác có trong app TuKA, miễn phí tải về.', img: IMG + t.thumb, later: 'Chọn mẫu miễn phí', template: t.id, kind: 'greeting' });
+      sheet.open(EN
+        ? { mode: 'vip', kicker: 'VIP template', title: '“' + t.name + '” is in the app', hint: 'This and many more premium card templates are in the TuKA app, free to download.', img: IMG + t.thumb, later: 'Pick a free template', template: t.id, kind: 'greeting' }
+        : { mode: 'vip', kicker: 'Mẫu VIP', title: 'Mẫu “' + t.name + '” có trong app', hint: 'Mẫu này và nhiều mẫu thiệp cao cấp khác có trong app TuKA, miễn phí tải về.', img: IMG + t.thumb, later: 'Chọn mẫu miễn phí', template: t.id, kind: 'greeting' });
       return;
     }
     selectTpl(t.id, true);
@@ -240,7 +330,7 @@
   form.addEventListener('input', onChange);
   form.addEventListener('change', function (e) { if (e.target === f.cdOn) onChange(); });
 
-  var store = T.draft('tuka_card_v2'), saveT;
+  var store = T.draft(EN ? 'tuka_card_en_v1' : 'tuka_card_v2'), saveT;
   function onChange() {
     form.classList.toggle('cd-off', !f.cdOn.checked);
     T.syncChips(form);
@@ -286,7 +376,7 @@
 
   function values() {
     var to = f.to.value.trim(), from = f.from.value.trim();
-    if (to && !/^(gửi|kính gửi|dear|to)\s/i.test(to)) to = 'Gửi ' + to;
+    if (to && !/^(gửi|kính gửi|dear|to)\s/i.test(to)) to = (EN ? 'To ' : 'Gửi ') + to;
     return {
       title: f.title.value.trim(), wish: f.wish.value.trim(), to: to, from: from ? '— ' + from + ' —' : '',
       tag: f.tag.value.trim(), cdOn: OCCASIONS[state.occ].cd && f.cdOn.checked, cdL: f.cdL.value.trim(), cdR: f.cdR.value.trim()
@@ -379,7 +469,11 @@
 
   // ====== Lưu / gửi + hộp gợi ý ======
   var sheet = T.setupSheet($('#app-sheet'));
-  var COPY = {
+  var COPY = EN ? {
+    saved: ['Card saved', 'Your card is ready!', 'The image has been downloaded. If you can’t find it, press and hold the image to save it.'],
+    hold: ['Almost done', 'Press and hold to save', 'Press and hold the card image, then choose “Save image”.'],
+    shared: ['Card sent', 'They’re going to love it!', 'Send to someone else? Change the recipient’s name and tap Send again.']
+  } : {
     saved: ['Đã lưu thiệp', 'Thiệp của bạn đã sẵn sàng!', 'Ảnh đã được tải về máy. Nếu chưa thấy, nhấn giữ vào ảnh để lưu.'],
     hold: ['Sắp xong rồi', 'Nhấn giữ ảnh để lưu', 'Nhấn giữ vào ảnh thiệp rồi chọn “Lưu ảnh” để lưu vào máy.'],
     shared: ['Đã gửi thiệp', 'Người nhận sẽ thích lắm!', 'Gửi thêm cho người khác? Đổi tên người nhận rồi bấm Gửi lần nữa.']
@@ -388,7 +482,7 @@
     canvas: canvas, save: $('#btn-save'), share: $('#btn-share'), kind: 'greeting',
     template: function () { return state.tpl; },
     fileName: function () { return 'thiep-' + state.occ + '-' + state.tpl + '-tuka.jpg'; },
-    shareTitle: 'Thiệp chúc mừng', shareText: 'Thiệp tạo tại tuka.vn',
+    shareTitle: EN ? 'Greeting card' : 'Thiệp chúc mừng', shareText: EN ? 'Card made at tuka.vn' : 'Thiệp tạo tại tuka.vn',
     done: function (mode, url) {
       var c = COPY[mode];
       sheet.open({ mode: mode, kicker: c[0], title: c[1], hint: c[2], img: url, template: state.tpl, kind: 'greeting' });
